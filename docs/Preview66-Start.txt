@@ -1,0 +1,55 @@
+NMEA 2000 Diagnostics  |  Preview 66 for Windows x64
+
+Extract the entire folder before you start. Run
+NMEA2000Diagnostics-2.0.0-preview.66-win-x64.exe
+
+The app starts disconnected. All examples in this folder are generated.
+Keep each .marine file with its .index.json and .media companions.
+
+Try a fault investigation
+
+1. Choose Open recording and select Boat-investigation\Incident.marine.
+2. Choose Tools > Investigate faults. Select the battery voltage drop.
+   Review the time, packet evidence, alternatives and suggested checks.
+3. Choose Compare to baseline and select Healthy.baseline.json.
+   Inspect the reported firmware, message cadence and timing changes.
+4. Choose Locate on timeline for a packet of interest. For the display test
+   below, position the replay at 14 seconds and pause.
+5. Choose Tools > Inspect instrument panel. Select Seven-segment display,
+   then Use boat example. Compare with the Bridge battery voltage.
+   Set tolerance to 0.1 V and review the last 5 seconds.
+6. Choose Analyze interval. The battery falls from 12.6 to 9.2 V at 12 s.
+   The display follows after 200 ms. The lamp and first alarm appear
+   after 300 ms. Choose Alarm sound to review the two pulses at 880 Hz.
+
+These intervals are built into the sample. Actual instrument response
+measurements need independent calibration and verified capture timing.
+
+Capture an intermittent fault
+
+Connect the inputs in Marine diagnostics. Choose Tools > Incident monitor,
+select the receivers and a local folder, then configure the triggers.
+Use Capture now to check the workflow. Stop before closing the application.
+Use Tools > Review incidents to locate an event or recover a partial copy.
+
+The monitor records private packet data. Camera and microphone capture
+require local preview and explicit selection. Older event deletion is off by
+default. Keep the PC awake. A loss of power can discard unflushed data.
+
+Use with an MCP client
+
+Use the executable above as the client command. Supply these arguments,
+substituting absolute paths for the two files on your computer.
+
+--mcp --capture "C:\examples\Boat-investigation\Incident.marine" --baseline "C:\examples\Boat-investigation\Healthy.baseline.json" --media-video --media-audio
+
+Both media flags are optional and authorize sensitive media access.
+The investigate_incident prompt guides an agent through the case. Tools >
+AI sharing provides desktop access. Physical output requires a separate
+local grant. The simulated investigation needs no physical equipment.
+
+FFmpeg
+
+This build includes the static FFmpeg command-line helper, its corresponding
+source and notices under LGPL 2.1 or later. Tools > FFmpeg license & source
+exports the package without internet access. https://ffmpeg.org/

@@ -1,0 +1,19 @@
+"timestamp_utc","elapsed_seconds","adapter_port","serial_baud","mode","can_id","frame_type","remote","priority","pgn","pgn_description","source","destination","dlc","data","can_profile","can_kbps","can_width","can_address",can_data_kbps,can_fd,can_brs,can_esi
+"2026-12-25T19:48:44.9810805Z","0.014352","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","0","","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9843916Z","0.017658","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","1","AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9844539Z","0.017720","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","2","AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9844606Z","0.017727","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","3","AA AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9844646Z","0.017731","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","4","AA AA AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9844768Z","0.017743","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","5","AA AA AA AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9844823Z","0.017749","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","6","AA AA AA AA AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9844889Z","0.017755","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","7","AA AA AA AA AA AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9845055Z","0.017772","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","8","AA AA AA AA AA AA AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9845146Z","0.017781","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","9","AA AA AA AA AA AA AA AA AA AA AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9845236Z","0.017790","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","10","AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9845341Z","0.017800","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","11","AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9845451Z","0.017811","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","12","AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9845596Z","0.017826","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","13","AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9845793Z","0.017845","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","14","AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9846075Z","0.017874","CANable COM7","115200","Silent","0x12345678","extended","0","","","","","","15","AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA","raw","500","29","",5000,1,1,0
+"2026-12-25T19:48:44.9846107Z","0.017877","CANable COM7","115200","Silent","0x00000123","standard","0","","","","","","1","FF","raw","500","29","",5000,0,0,0
+"2026-12-25T19:48:45.1200236Z","0.153292","CANable COM7","115200","Silent","0x00000123","standard","0","","","","","","0","","raw","500","29","",5000,1,0,0

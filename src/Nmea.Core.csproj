@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <DebugType>embedded</DebugType>
+    <RootNamespace>Nmea.Diagnostics</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Contracts/**/*.cs;Statistics/**/*.cs;Catalog/**/*.cs;Transport/**/*.cs;Protocol/**/*.cs;Devices/**/*.cs;Decoders/**/*.cs;Diagnostics/**/*.cs" />
+    <Compile Include="Framing/**/*.cs;Capture/**/*.cs;Recording/**/*.cs;Recovery/**/*.cs;RecordingExtensions/**/*.cs;Profiles/**/*.cs;Replay/**/*.cs;Reports/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Catalog/canboat.json" LogicalName="canboat.json" />
+    <EmbeddedResource Include="../docs/samples/vessel-demo.csv;../docs/samples/j1939-engines.csv" LogicalName="fleet.%(Filename).csv" />
+    <EmbeddedResource Include="Catalog/canboat-j1939.json" LogicalName="canboat-j1939.json" />
+    <EmbeddedResource Include="Catalog/community.json" LogicalName="community.json" />
+    <EmbeddedResource Include="Catalog/Apache-2.0.txt" LogicalName="Apache-2.0.txt" />
+  </ItemGroup>
+</Project>

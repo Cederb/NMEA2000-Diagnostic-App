@@ -1,0 +1,20 @@
+<Project>
+  <!-- All application builds and integration tests use exactly the same audited package.
+       Missing or changed inputs must fail the build, never select a host installation. -->
+  <PropertyGroup>
+    <FFmpegBundleFile>$(MSBuildThisFileDirectory)../../third_party/ffmpeg-9.1-lgpl-win-x64.zip</FFmpegBundleFile>
+    <FFmpegBundleDigest>82428AD4C6DABC103B50101C4BBFB53DADCEE649E328FF02E7A81CFF87BDB96A</FFmpegBundleDigest>
+    <FFmpegCliDigest>48FF245DDC8F086925E0393CBB314E456ED014D8E6E1389B86E498AF0596420C</FFmpegCliDigest>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(FFmpegBundleFile)" LogicalName="ffmpeg-9.1-lgpl-win-x64.zip" />
+    <AssemblyMetadata Include="FFmpegCliSha256" Value="$(FFmpegCliDigest)" />
+  </ItemGroup>
+  <Target Name="VerifyFFmpegBundle" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(FFmpegBundleFile)')" Text="Missing FFmpeg bundle. Restore the reviewed archive in third_party." />
+    <GetFileHash Files="$(FFmpegBundleFile)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="_FFmpegActualDigest" />
+    </GetFileHash>
+    <Error Condition="'$(_FFmpegActualDigest)' != '$(FFmpegBundleDigest)'" Text="FFmpeg package checksum mismatch. Restore the reviewed LGPL CLI and corresponding source archive." />
+  </Target>
+</Project>

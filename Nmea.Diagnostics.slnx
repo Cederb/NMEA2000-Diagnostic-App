@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Nmea.Core.csproj" />
+    <Project Path="src/App/Nmea.Diagnostics.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Runner.csproj" />
+  </Folder>
+</Solution>

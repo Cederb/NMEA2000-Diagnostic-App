@@ -1,2 +1,6 @@
+# Private camera and microphone companions
+*.marine.media
 .build/
 dist/
+bin/
+obj/

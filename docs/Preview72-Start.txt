@@ -1,0 +1,58 @@
+Marine diagnostics  |  Preview 72 for Windows x64
+
+Extract the entire folder and run NMEA2000Diagnostics-2.0.0-preview.72-win-x64.exe.
+All recordings and instrument footage in this package are synthetic. No
+hardware, Windows sign-in setting or AI client is needed for the examples.
+Keep each .marine file with its index and media companions.
+
+Find an intermittent fault
+
+1. Open Tools > Search recording history. Choose both .marine files in
+   Boat-investigation. Let indexing finish.
+2. Select metric:battery.voltage, V, Below, 10.5. Select First per episode.
+   Search returns one incident at 12 seconds. The voltage reached 9.2 V.
+   Signal trend shows the minimum and maximum in each interval.
+3. Choose Recurring faults & conditions. Set Minimum occurrences to one
+   for this example and choose Find patterns. Inspect the heading pause
+   and the alert near the voltage change. Close the review.
+4. Choose Open at packet. Under Tools > Vessel topology, inspect the
+   reporting devices, their address activity and possible relationships.
+5. Under Tools > Investigate faults, use Compare to baseline and select
+   Healthy.baseline.json. Review the timing and firmware differences.
+
+Check the instrument panel
+
+Open Incident.marine at the beginning. Pause replay. Choose Tools >
+Equipment tests > Workshop procedure > Panel example. Choose Rehearse,
+then select Check camera / mic and choose Check from cursor to compare
+the recording, display and alarm. The battery falls from 12.6 to 9.2 V. The display follows after
+200 ms. The lamp and two 880 Hz alarm pulses start 300 ms after the drop.
+Rehearsal generates virtual data. It cannot verify installed equipment.
+Physical output always requires a separate local review.
+
+Record for longer
+
+Open Tools > Unattended monitoring. Choose passive inputs, a private
+local folder, segment size and disk budget. Review all optional settings.
+Closing the dashboard leaves the watch running. Use Stop recording to end
+it. Automatic startup at user sign-in and resuming an interrupted watch
+are separate choices. Neither restores media sharing or output grants.
+
+Use an agent
+
+Launch the executable as an MCP server with the arguments below. Replace
+C:\examples with your extraction path.
+
+--mcp --capture "C:\examples\Boat-investigation\Incident.marine" --baseline "C:\examples\Boat-investigation\Healthy.baseline.json" --media-video --media-audio
+
+Both media flags are optional and authorize sensitive media access.
+The investigate_over_time prompt guides an investigation. Optional
+--investigation-dir and --report-dir must point to existing, private
+local folders for checkpoints and reports. Tools > AI sharing enables
+access to the current desktop run.
+
+FFmpeg
+
+This build includes the static FFmpeg command-line helper, its corresponding
+source and notices under LGPL 2.1 or later. Tools > FFmpeg license & source
+exports the package without internet access. https://ffmpeg.org/

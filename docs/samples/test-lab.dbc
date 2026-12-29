@@ -1,0 +1,14 @@
+VERSION "Fictional test rig"
+
+NS_ :
+BS_:
+BU_: TEST
+
+BO_ 2566857216 LabStatus: 8 TEST
+ SG_ Page M : 0|8@1+ (1,0) [0|255] "" TEST
+ SG_ LabTorque m1 : 8|16@1- (0.25,-2) [-8194|8190] "Nm" TEST
+ SG_ LabTemp m2 : 15|16@0+ (0.5,-40) [-40|32727.5] "deg C" TEST
+ SG_ Pump : 24|2@1+ (1,0) [0|3] "" TEST
+
+BA_ "SPN" SG_ 2566857216 LabTorque 520004;
+VAL_ 2566857216 Pump 0 "Idle" 1 "Running" 2 "Fault" 3 "Unavailable" ;

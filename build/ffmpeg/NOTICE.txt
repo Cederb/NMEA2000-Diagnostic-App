@@ -1,0 +1,38 @@
+FFmpeg 9.1 for Windows x64
+Copyright (c) 2000-2026 the FFmpeg developers
+https://ffmpeg.org/
+
+NMEA 2000 Diagnostics includes a separate, statically built ffmpeg.exe
+command-line program. It uses FFmpeg for local camera and microphone
+capture through standard command-line arguments and pipes. FFmpeg and
+its libraries are licensed under the GNU Lesser General Public License,
+version 2.1 or any later version (LGPL-2.1-or-later). See COPYING.LGPLv2.1
+for the license and LICENSE.md for upstream licensing details. This build
+disables the optional GPL, version 3 and nonfree components. No external
+media libraries are enabled. FFmpeg is a trademark of Fabrice Bellard.
+
+FFmpeg is free software. You may redistribute and modify it under the
+terms of that license. It is distributed without any warranty, including
+the implied warranties of merchantability and fitness for a particular
+purpose. No application terms restrict your rights in FFmpeg, including
+modification, relinking and reverse engineering for debugging changes.
+
+The complete corresponding FFmpeg source, including the command-line
+program and the libraries linked into it, is in ffmpeg-9.1.tar.xz. This
+is the original unmodified release archive. No source patches were made.
+REBUILD.txt and build-static.sh explain how to build a replacement.
+The installed app can export this entire archive offline from Tools >
+FFmpeg license & source. A trusted replacement named ffmpeg.exe can be
+selected under Tools > Camera & microphone > Change FFmpeg.
+
+This software is based in part on the work of the Independent JPEG Group.
+No changes were made to FFmpeg's jfdctfst.c, jfdctint_template.c or
+jrevdct.c. Their original notices are in the corresponding source files
+and IJG-NOTICES.txt.
+
+MinGW-w64 runtime notices are in COPYING.MinGW-w64-runtime.txt.
+GCC runtime files covered by the GCC Runtime Library Exception are
+provided under GPL version 3 or later with the exception in COPYING.RUNTIME.
+See COPYING.GPLv3 for the accompanying text. The compiler, assembler,
+build tools and optional components in the source tree are not shipped
+as executable programs in this package.

@@ -1,0 +1,4 @@
+PGN,PG Label,PG Data Length,SPN,SP Label,SP Position in PG,SP Length,Scaling,Offset,Unit
+64896,Synthetic heat exchanger,8 bytes,520001,Test inlet,1-2,2 bytes,1/32 deg C/bit,-273 deg C,deg C
+64896,Synthetic heat exchanger,8 bytes,520002,Test pressure,3,8 bits,2 kPa/bit,0,kPa
+64897,Synthetic auxiliary,8 bytes,520003,Test trim,2.1,4 bits,0.5,-1,deg

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Nullable>enable</Nullable>
+    <Version>2.0.0-preview.72</Version>
+    <Product>NMEA 2000 Diagnostics</Product>
+    <AssemblyName>NMEA2000Diagnostics</AssemblyName>
+    <RootNamespace>Nmea.Diagnostics</RootNamespace>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Nmea.Core.csproj" />
+    <Compile Include="*.cs;Agent/*.cs;../Adapters/Waveshare/**/*.cs;../Adapters/Ucan/**/*.cs;../Adapters/Can/**/*.cs;../Adapters/Conformance/**/*.cs;../Views/**/*.cs" />
+  </ItemGroup>
+  <Import Project="../../build/ffmpeg/Bundle.targets" />
+</Project>

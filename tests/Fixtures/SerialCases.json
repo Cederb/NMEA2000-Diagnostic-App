@@ -1,0 +1,29 @@
+{
+  "timeUnit": "ms",
+  "clockFrequency": 1000,
+  "scenarios": [
+    { "id": "Q01", "faults": ["open", "purge", "configure", "query"],
+      "script": [[0,"open"], [1,"purge"], [2,"configure"], [3,"query"], [4,"query"], [5,"query"], [6,"query"], [7,"query"]],
+      "expected": "Stop on the first failure. Close each owned handle once and preserve the error." },
+    { "id": "Q02", "script": [[0,"connect"], [1,"record"], [2,"claim"], [3,"read failure"], [4,"drain"]],
+      "expected": { "recorded":1, "disconnected":true, "fault":"read" } },
+    { "id": "Q03", "script": [[0,"Normal"], [1,"Silent write short"]],
+      "normal":"AA55120502000000000000000000000000000019",
+      "silent":"AA5512050200000000000000000100000000001A",
+      "expected": { "lastWritten":"Normal", "confirmed":false } },
+    { "id":"Q04", "bytes":"AAE820FFEE18010203040506070855", "splitAfter":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],
+      "expected": { "frames":1, "id":"18EEFF20", "source":32, "destination":255, "pgn":60928, "name":"0807060504030201" } },
+    { "id":"Q05", "packets": [
+      ["010203", "noise"], ["AAE9", "bad DLC"], ["AAE020FFEE1856", "bad terminator"],
+      ["AAE820FFEE38010203040506070855", "extended ID too large"], ["AAC0000855", "standard ID too large"],
+      ["AAF020FFEE1855", "remote"], ["AAE120FFEE180155", "short claim"],
+      ["AAE42A12F11800FFAA5555", "embedded delimiters"]],
+      "expected": { "rawIds":["18EEFF20","18EEFF20","18F1122A"], "claims":0, "lastPgn":61714 } },
+    { "id":"Q06", "script":[[0,"connect"],[1,"100 frames"],[2,"disconnect"],[3,"connect"],[4,"zero rate"],[60000,"clear"],[60010,"100 frames every 10 ms"],[61000,"sample"]],
+      "expected": { "fps":100, "estimatedLoadPercentForEightByteExtendedFrames":6.32 } },
+    { "id":"Q07", "inactiveAfter":1000, "script":[[0,"heading 15"],[100,"heading 35"],[1050,"tick"]],
+      "expected": { "seen":2, "active":[35] } },
+    { "id":"Q08", "script":[[0,"select first frame"],[1,"freeze"],[2,"600 frames"],[3,"resume"]],
+      "expected": { "selectedExpired":true, "retained":500, "received":601 } }
+  ]
+}

@@ -1,0 +1,7 @@
+unit,fc,address,type,order,metric,symbol,scale,offset,states
+1,4,0,S32,SWAP,shore.voltage,V,0.1,0,2147483647=?Overflow
+1,4,2,S32,SWAP,shore.current,A,0.001,0,2147483647=?Overflow
+1,4,4,S32,SWAP,shore.power,W,0.1,0,2147483647=?Overflow
+111,3,0,U16,BE,engine.fuelRate,L/h,0.05,0,
+111,3,3,U16,BE,engine.fuelTemperature,°C,1,-40,
+111,3,4,U32,BE,engine.fuelUsed,L,0.001,0,

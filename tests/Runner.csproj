@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Nmea.Diagnostics</RootNamespace>
+    <StartupObject>Nmea.Diagnostics.Runner</StartupObject>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <UseAppHost>false</UseAppHost>
+    <Area Condition="'$(Area)' == ''">All</Area>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Runner.cs" />
+    <Compile Include="../src/Contracts/**/*.cs;../src/Statistics/AnalysisSnapshot.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Area)' == 'Protocol' or '$(Area)' == 'All' or '$(Area)' == 'Analysis'">
+    <Compile Include="../src/Statistics/**/*.cs;../src/Catalog/**/*.cs;../src/Transport/**/*.cs;../src/Protocol/**/*.cs;../src/Devices/**/*.cs;../src/Decoders/**/*.cs;../src/Diagnostics/**/*.cs" Exclude="../src/Statistics/AnalysisSnapshot.cs" />
+    <Compile Include="Statistics/**/*.cs;Catalog/**/*.cs;Transport/**/*.cs;Protocol/**/*.cs;Devices/**/*.cs;Decoders/**/*.cs;Diagnostics/**/*.cs;Fixtures/**/*.cs;Scenarios/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Area)' == 'Capture' or '$(Area)' == 'All' or '$(Area)' == 'Analysis'">
+    <Compile Include="../src/Adapters/Waveshare/**/*.cs;../src/Adapters/Ucan/**/*.cs;../src/Adapters/Can/**/*.cs;../src/Framing/**/*.cs;../src/Capture/**/*.cs;../src/Recording/**/*.cs;../src/Recovery/**/*.cs" />
+    <Compile Include="Contracts/**/*.cs;Adapters/Waveshare/**/*.cs;Adapters/Ucan/**/*.cs;Framing/**/*.cs;Capture/**/*.cs;Recording/**/*.cs;Recovery/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Area)' == 'Views' or '$(Area)' == 'All'">
+    <Compile Include="../src/Views/**/*.cs;Views/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Area)' == 'All' or '$(Area)' == 'Analysis'">
+    <Compile Include="../src/Profiles/**/*.cs;../src/Replay/**/*.cs;../src/Reports/**/*.cs;../src/RecordingExtensions/**/*.cs;../src/Adapters/Conformance/**/*.cs" />
+    <Compile Include="Profiles/**/*.cs;Replay/**/*.cs;Reports/**/*.cs;RecordingExtensions/**/*.cs;Adapters/Conformance/**/*.cs" />
+    <Compile Include="../src/Discovery/Simulation/**/*.cs;../src/Discovery/Guard/**/*.cs;Discovery/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Area)' == 'All'">
+    <Compile Include="../src/App/*.cs;../src/App/Agent/*.cs;Integration/**/*.cs;Load/**/*.cs" />
+    <None Update="Fixtures/SerialCases.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../src/Catalog/canboat.json" LogicalName="canboat.json" />
+    <EmbeddedResource Include="../docs/samples/vessel-demo.csv;../docs/samples/j1939-engines.csv" LogicalName="fleet.%(Filename).csv" />
+    <EmbeddedResource Include="../src/Catalog/canboat-j1939.json" LogicalName="canboat-j1939.json" />
+    <EmbeddedResource Include="../docs/samples/test-lab.dbc;../docs/samples/test-lab.json;../docs/samples/test-annex.csv;../docs/samples/engine-import-test.csv" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../src/Catalog/community.json" LogicalName="community.json" />
+    <EmbeddedResource Include="../src/Catalog/Apache-2.0.txt" LogicalName="Apache-2.0.txt" />
+  </ItemGroup>
+  <Import Project="../build/ffmpeg/Bundle.targets" Condition="'$(Area)' == 'All'" />
+</Project>

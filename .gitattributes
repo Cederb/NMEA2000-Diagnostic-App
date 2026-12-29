@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+build/ffmpeg/*.sh text eol=lf
+build/ffmpeg/COPYING* text eol=lf
+third_party/*.zip -text
+src/Catalog/canboat.json -text
+src/Catalog/canboat-j1939.json -text
+docs/samples/six-input-simulation.marine -text

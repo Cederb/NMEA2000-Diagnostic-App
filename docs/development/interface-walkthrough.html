@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marine diagnostics · Interface walkthrough</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#10283d;--sub:#50687b;--line:#d5e0e6;--teal:#066165;--tint:#e0f5f2;--red:#a02f35;--ice:#f3f7fa}
+body{margin:0;background:#e6edf2;color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit;background:white;border-radius:6px;border:1px solid #879eac;min-height:36px;padding:6px 12px}
+button{font-weight:600;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap}
+button:hover{background:#e5f3f5;border-color:var(--teal)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #1662b0;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.primary{color:white;background:var(--teal);border-color:var(--teal)}
+.primary:hover{background:#08474d;color:white}
+.outline{color:var(--teal);border-color:var(--teal)}
+.flat,.nav{background:transparent;border-color:transparent;color:var(--teal)}
+.flat:hover,.nav:hover{border-color:transparent;background:var(--tint)}
+svg{width:18px;height:18px;flex-shrink:0;vertical-align:middle}
+h1,h2,h3,p{margin:0}
+h1{font-size:23px;font-weight:600;letter-spacing:-.4px}
+h2{font-size:17px;font-weight:600}
+small,.small{font-size:13px;color:var(--sub)}
+.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.spacer{flex:1}
+.wrap{width:min(1160px,calc(100% - 32px));margin:0 auto}
+#review{padding:18px 0;gap:12px}
+#review label{font-size:13px;font-weight:600}
+#scene{margin-left:7px}
+#review b{text-transform:uppercase;letter-spacing:1.6px;color:#36586d;font-size:12px}
+#app{background:white;border:1px solid #b6c8d2;border-radius:10px;box-shadow:0 10px 32px #14375313;overflow:hidden;container-type:inline-size;margin:0 auto}
+#app.compact{max-width:875px}
+header{background:white;min-height:59px;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mark{color:var(--teal);font-size:16px;display:inline-flex;align-items:center;gap:10px}
+.mark svg{width:26px;height:26px}
+.eyebrow{font-weight:600;color:var(--sub);font-size:13px}
+.home{background:#f6f9fb;padding:35px clamp(18px,5cqw,65px) 48px;min-height:555px}
+.card{border:1px solid var(--line);padding:23px 24px 20px;background:white;border-radius:9px;margin:12px 0}
+.pickers{display:grid;grid-template-columns:1.35fr 1fr 1.15fr;gap:14px}
+.pickers label{display:grid;gap:6px;font-weight:600}
+.pickers select{width:100%;font-weight:400;min-width:0}
+#hint{margin:16px 0 20px}
+.action{padding:8px 18px;font-size:15px;min-height:41px}
+.thin{padding:3px 6px;min-height:30px}
+.recent{margin-top:30px}
+.item{border-bottom:1px solid var(--line);padding:12px 1px;display:grid;grid-template-columns:22px 1.25fr 1fr auto;align-items:center;gap:12px}
+.item svg{color:var(--sub)}
+.dot{display:inline-block;width:10px;height:10px;border:2px solid currentColor;border-radius:50%;margin-right:4px}
+.status{background:#f4faf9;border-bottom:1px solid #cfe3e0;padding:11px 20px;display:flex;gap:8px 19px;align-items:center;flex-wrap:wrap;font-size:13px;font-variant-numeric:tabular-nums}
+.status b{color:var(--teal)}
+.status .rec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#be283a}
+.status .rec,.danger{color:var(--red)}
+.strip{background:#fff1d2;color:#68400a;padding:10px 20px;border-bottom:1px solid #e8cb89}
+.strip button{color:#623500;border-color:#956021}
+.strip.error{background:#fff0ee;color:#86242c;border-color:#f0bbba}
+.strip.error button{color:#86242c;border-color:#9c4a4b}
+.strip.success{background:#e0f5f2;color:#085257;border-color:#c3e1dd}
+.strip.success button{color:#085257;border-color:var(--teal)}
+.layout{display:grid;grid-template-columns:174px minmax(0,1fr);min-height:490px}
+nav{display:flex;flex-direction:column;gap:3px;padding:18px 10px;background:#f6f9fb;border-right:1px solid var(--line)}
+.nav{justify-content:flex-start;gap:11px;text-align:left;color:#375469;font-weight:400}
+.nav.current{background:#d9eeec;color:var(--teal);font-weight:600}
+nav hr{width:100%;border:0;border-bottom:1px solid var(--line);margin:9px 0}
+.work{padding:18px 20px 24px;min-width:0}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:left;margin:16px 0 0;font-size:14px}
+th,td{border-bottom:1px solid #e2e9ed;padding:8px 9px}
+th{font-size:13px;background:var(--ice);font-weight:600;color:#445f73}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f4fafa}
+tbody tr.selected{background:var(--tint);box-shadow:inset 3px 0 var(--teal)}
+td:nth-child(2),th:nth-child(2),td:nth-child(5),th:nth-child(5),td:nth-child(6),th:nth-child(6){text-align:right}
+td:nth-child(2){font-size:16px;font-weight:600}
+td:nth-child(3),td:nth-child(6){color:var(--sub)}
+td:last-child{color:var(--teal);font-size:13px;font-weight:600}
+tr.closed td{color:#566a79}
+tr.closed td:last-child{color:#8e4a0b}
+.trend{width:72px;height:20px;color:var(--teal)}
+.inspect{padding:12px 0;gap:8px;font-size:13px}
+.detail{padding:12px 14px;background:var(--ice);border:1px solid var(--line);border-radius:6px;margin:3px 0}
+code{font:14px "Cascadia Mono",Consolas,monospace}
+.empty{padding:52px 15px;display:grid;gap:12px;justify-items:center;text-align:center;border:1px dashed #bbccd7;border-radius:7px;margin:20px 0}
+dialog{border:1px solid #aebfca;border-radius:10px;width:min(490px,95vw);padding:24px;color:var(--ink);box-shadow:0 12px 50px #092e4530}
+dialog::backdrop{background:#10283d55}
+dialog p{margin:14px 0 22px;line-height:1.65}
+#caption{display:flex;gap:12px;align-items:baseline;color:#425e72;padding:18px 0 24px}
+#caption b{flex-shrink:0}
+@container(max-width:940px){
+ .layout{grid-template-columns:58px minmax(0,1fr);min-height:410px}
+ nav{padding:12px 7px}.nav{justify-content:center;padding:6px}.nav span,.optional,th:nth-child(7),td:nth-child(7){display:none}
+ .work{padding:14px}.home{padding:22px 24px;min-height:480px}
+ header{gap:4px;padding:8px 14px}.status,.strip{padding:8px 14px}
+ .pickers{grid-template-columns:1.25fr 1fr 1.17fr;gap:10px}.recent{margin-top:20px}
+ .card{padding:17px}
+}
+@container(max-width:750px){
+ .pickers{grid-template-columns:1fr}.item{grid-template-columns:20px 1fr auto}.item small,th:nth-child(5),td:nth-child(5){display:none}
+ .home{padding:16px}.action{font-size:14px;padding:6px 10px}.spacer{flex:0}
+ header,.inspect{justify-content:flex-start}.layout{display:block}nav{flex-direction:row;flex-wrap:wrap}nav hr{display:none}
+ .strip .spacer,.inspect .spacer{display:none}
+}
+@media(max-width:700px){.wrap{width:calc(100% - 16px)}#review{padding:10px 0}#caption{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="flex" id="review">
+<b>Design walkthrough</b><small>Sample data only · No connections or recording</small>
+<div class="spacer"></div>
+<label>Scenario <select id="scene"></select></label>
+<button id="width" aria-pressed="false">Compact view</button>
+</div>
+<main id="app"></main>
+<div id="caption"><b>Review prompt</b><span id="question"></span></div>
+</div>
+<dialog id="dialog" aria-labelledby="modalHeading"><h2 id="modalHeading"></h2><p id="description"></p><div class="flex" id="choices"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={
+ analysis:'M12 2a7 7 0 1 1-7 7 7 7 0 0 1 7-7zM7 15l-5 6M9 10l2-3 2 4 2-3',
+ logo:'M2 9h4l3-6 5 13 3-7h5 M2 20q2-2 5 0t5 0t5 0t5 0',
+ search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
+ tools:'M4 5h16M4 12h16M4 19h16M8 2v6m8 1v6m-7 1v6',
+ folder:'M2 5h7l3 3h10v12H2zM2 10h20',
+ signal:'M2 13h4l4-9 4 16 4-10h4',
+ device:'M4 3h16v13H4zM8 21h8m-4-5v5M7 7h3',
+ dashboard:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ traffic:'M3 7h18l-5-5m5 15H3l5 5',
+ fault:'M12 3 2 21h20L12 3zm0 6v5m0 3v.5',
+ graph:'M3 3v18h18M6 16l5-6 3 3 7-9',
+ clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',
+ file:'M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6',
+ link:'M8 2v5m8-5v5M5 7h14v4a7 7 0 0 1-14 0zM12 18v4',
+ record:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+ stop:'M5 5h14v14H5z',
+ send:'M2 10 22 2l-8 20-3-9zm9 3L22 2'
+};
+const icon=id=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[id]+'"/></svg>';
+const btn=(label,action,style='flat',symbol='')=>'<button class="'+style+'" data-do="'+action+'">'+(symbol?icon(symbol):'')+label+'</button>';
+const scenarios={
+ start:['Start · Known input','Which action would you choose to capture the very first packet? Try changing the channel to an ambiguous port.'],
+ new:['Start · Unknown port','What is known about the adapter? What do you need to choose before monitoring?'],
+ live:['Monitoring','Which network supplies the engine speed? Select the other engine and inspect its source.'],
+ waiting:['Ready · No traffic','Is the adapter open? How many packets have reached the file?'],
+ rec:['Recording','How do you stop the file while keeping the readings live? Try inspecting packet evidence.'],
+ offline:['Input interrupted','Is the file still open? When did data stop? What happens if you retry?'],
+ failed:['Recording failed','Which activity stopped? Where can you recover the saved portion?'],
+ polling:['Polling and recording','Which input sends requests? Stop its requests without interrupting the CAN recording.'],
+ polled:['Polling · File closed','Which activity continues after the recording stops?'],
+ recovered:['Reconnected · Gap logged','What happened to the recording during the interruption?'],
+ closed:['Offline · File closed','How can you tell the recording contains an interruption?'],
+ saved:['Saved · Still monitoring','Did acquisition continue after saving? Find the most recent recording.'],
+ replay:['Replay','Are these values current? How would you find a gap in the capture?']
+};
+const notes={
+ tools:['Tools','Protocol tools, PGN catalog, commissioning, offline test bench, examples, activity, AI sharing and settings are grouped here. The walkthrough leaves sharing off.'],
+ find:['Search the workspace','Ctrl+K finds devices, adapters, protocols, files, faults and readings. The live design ranks matching readings first. Use Filter signals to try a local search in this walkthrough.'],
+ settings:['Connection settings','Review the driver, firmware, channel and rates. Listen-only was requested. The application cannot confirm this adapter’s operating mode.'],
+ connections:['Connections','Manage the selected connection and additional networks. A configured polling input requires an explicit Start polling action.'],
+ setup:['Open vessel setup','A saved setup restores its inputs stopped. This design never opens a physical interface.'],
+ library:['Recordings','Find sessions by vessel, date, equipment or quality. Missing files can be located. Removing a recent item leaves its source file intact.'],
+ review:['Incomplete recording','Helm · 12,480 packets confirmed before the write failed. The original stays untouched. Review the saved range or choose another location for a new file.'],
+ scope:['Recording scope','All live inputs are included, even if an input joins later. Filters and frozen views affect the display only.'],
+ source:['Source','Device identity, network, address, last packet and source-specific faults appear together.'],
+ timeline:['Timeline','A gap from 14:32:08 to 14:32:15 is marked in the recording. The cursor can jump to the last packet before it or the first packet after it.']
+};
+const pages=[['Overview','dashboard'],['Signals','signal'],['Devices','device'],['Traffic','traffic'],['Faults','fault'],['Charts','graph'],['Analysis','analysis'],['Recordings','folder'],['Tools','tools']];
+const rows=[
+ ['Engine speed','1,840','rpm','Port engine','10 Hz','0.1 s','127488','0,14 10,13 20,13 30,5 40,8 50,5 60,6 70,5'],
+ ['Engine speed','1,810','rpm','Starboard','10 Hz','0.1 s','127488','0,14 10,15 20,10 30,9 40,11 50,9 60,10 70,8'],
+ ['Apparent wind speed','12.4','kn','Masthead','5 Hz','0.2 s','130306','0,10 10,8 20,15 30,5 40,10 50,6 60,14 70,10'],
+ ['Apparent wind angle','38','°','Masthead','5 Hz','0.2 s','130306','0,12 10,12 20,8 30,9 40,14 50,10 60,15 70,13'],
+ ['House battery','13.6','V','Battery bank','1 Hz','0.7 s','127508','0,13 10,13 20,12 30,13 40,13 50,12 60,13 70,13'],
+ ['Water depth','18.2','m','Sounder','1 Hz','0.6 s','128267','0,15 10,14 20,16 30,11 40,10 50,9 60,10 70,8']
+];
+let state='start',selected=0,detail='',filter='',returnTo='start',pinned=new Set();
+for(const [id,[label]] of Object.entries(scenarios))$('scene').add(new Option(label,id));
+$('scene').onchange=()=>go($('scene').value);
+$('width').onclick=()=>{const compact=$('app').classList.toggle('compact');$('width').setAttribute('aria-pressed',compact);$('width').textContent=compact?'Full width':'Compact view'};
+function go(id){
+ if(!scenarios[id])return;
+ if($('dialog').open)$('dialog').close();
+ state=id;$('scene').value=id;$('question').textContent=scenarios[id][1];detail='';filter='';selected=0;
+ $('app').innerHTML=['start','new'].includes(id)?home():workspace();
+ if($('filter')){$('filter').oninput=e=>{filter=e.target.value;detail='';updateTable()};updateTable()}
+ if($('channel'))$('channel').onchange=e=>go(e.target.value);
+}
+const brand='<strong class="mark">'+icon('logo')+'Marine diagnostics</strong>';
+function home(){
+ const fresh=state==='new';
+ return '<header>'+brand+'<div class="spacer"></div>'+btn('Search · Ctrl+K','find','flat','search')+btn('Recordings','library','flat','folder')+btn('Tools','tools','flat','tools')+'</header>'+
+ '<div class="home"><div class="flex between"><h1>Connect a bus</h1>'+btn('Open recording…','open','flat','folder')+'</div>'+
+ '<section class="card"><div class="pickers"><label>Interface<button data-do="settings" style="justify-content:space-between;font-weight:400">Waveshare USB-CAN-A <span>⌄</span></button></label>'+
+ '<label>Port or channel<select id="channel"><option value="new" '+(fresh?'selected':'')+'>Choose a port…</option><option value="start" '+(fresh?'':'selected')+'>COM7 · Helm</option></select></label>'+
+ '<label>Protocol<button data-do="settings" style="justify-content:space-between;font-weight:400">NMEA 2000 / VE.Can <span>⌄</span></button></label></div>'+
+ '<div id="hint" class="flex between"><span class="small">'+(fresh?'Suggested settings · Select a port to continue':'Remembered · USB serial 2 Mbaud · CAN 250 kbit/s')+'</span>'+btn('Listen-only requested · Unverified','settings','flat thin small')+'</div>'+
+ '<div class="flex">'+(btn('Connect & monitor','live','primary action','signal')+btn('Connect & record…','save','outline action','record')).replaceAll('<button ',fresh?'<button disabled ':'<button ')+'<div class="spacer"></div>'+btn('Connection settings…','settings')+'</div></section>'+
+ '<div class="flex between">'+btn('Connections · Set up several inputs','connections','flat thin','link')+btn('Open vessel setup…','setup','flat thin')+'</div>'+
+ '<div class="recent"><h2>Recent</h2><div class="item">'+icon('file')+'<strong>Sea trial · Helm</strong><small>18 min · 1 interruption</small>'+btn('Replay','replay')+'</div>'+
+ '<div class="item">'+icon('link')+'<strong>Workshop · USB-RS485</strong><small>Last used 24 Sep · Unavailable</small>'+btn('Review input','connections')+'</div></div></div>';
+}
+const strip=(cls,iconName,msg,actions)=>'<div class="strip flex '+cls+'">'+icon(iconName)+'<strong>'+msg+'</strong><div class="spacer"></div>'+actions+'</div>';
+function workspace(){
+ const replay=state==='replay', offline=['offline','closed'].includes(state),polling=['polling','polled'].includes(state),waiting=state==='waiting',rec=['rec','waiting','offline','polling','recovered'].includes(state);
+ let top='<header><strong class="mark">'+icon('logo')+(replay?'Replay · Sea trial':'Live · Helm')+'</strong><span class="optional small">NMEA 2000</span><div class="spacer"></div>';
+ if(replay)top+=btn('Timeline','timeline','outline','clock')+btn('Close replay','start','flat');
+ else if(state==='failed')top+=btn('Connections','connections')+btn('Search','find','flat','search')+btn('Disconnect','end','');
+ else if(state==='closed')top+=btn('Connections','connections')+btn('Reconnect','live','outline')+btn('Disconnect','end','');
+ else top+=btn('Connections','connections','flat')+btn('Search','find','flat','search')+(rec?btn('Stop recording','finish','outline','stop'):btn('Start recording…','save','primary','record'))+btn(polling?(rec?'Disconnect all & save':'Disconnect all'):(rec?'Disconnect & save':'Disconnect'),'end','');
+ top+='</header>';
+ if(polling)top+=strip('','send','Polling · Workshop · Modbus RTU reads every 2 s',btn('Stop polling',rec?'rec':'saved','','stop'));
+ let metrics=replay?'<b>Recorded 24 Sep · 14:31:48</b><span>07:18 / 18:00</span><span>Playback paused · 1 gap</span>':
+ '<b>'+(offline?'Helm offline':waiting?'Connected · Waiting for incoming messages':polling?'2 of 2 receiving':'Receiving')+'</b>'+
+ '<span>COM7 · CAN 250 kbit/s</span><span>'+(offline||waiting?'0 pkt/s':'421 pkt/s · last 0.1 s')+'</span>';
+ if(polling)metrics+='<span>Signals below · Helm CAN</span>';
+ if(rec)metrics+=waiting?'<strong>File ready · 0 packets</strong>':offline?'<strong>File open · 12,480 saved</strong>':'<strong class="rec">REC</strong><span>05:12 · 131,352 saved · 32 MiB</span>';
+ if(!replay)metrics+=btn('CAN listen-only · Unverified','settings','flat thin small');
+ top+='<div class="status">'+metrics+'</div>';
+ if(state==='offline')top+=strip('error','fault','Helm offline · Last packet saved at 14:32:08',btn('Retry connection','retry',''));
+ if(state==='closed')top+=strip('error','fault','Helm offline · Saved with an interruption · 12,480 packets',btn('Show recording','library',''));
+ if(state==='recovered')top+=strip('','clock','Reconnected · 7 s gap in recording',btn('Review gap','timeline',''));
+ if(state==='failed')top+=strip('error','fault','Recording incomplete · Disk full · 12,480 packets saved',btn('Review file','review','')+btn('Record to new location…','save',''));
+ if(state==='saved'||state==='polled')top+=strip('success','file','Saved · Helm.marine · 131,352 packets · Monitoring continues',btn('Show recording','library',''));
+ let nav=pages.map(([name,sym],i)=>(i===6?'<hr>':'')+'<button title="'+name+'" aria-label="'+name+'" data-do="page'+i+'" class="nav '+(i===1?'current':'')+'">'+icon(sym)+'<span>'+name+'</span></button>').join('');
+ let body='<div class="flex between"><h1>Signals</h1>';
+ if(waiting)body+='</div><div class="empty">'+icon('signal')+'<h2>No packets received yet</h2><p>The receiver is open. The file is ready for the first packet.</p>'+btn('Check connection','connections','outline')+'</div>';
+ else body+='<div class="flex"><input type="search" id="filter" aria-label="Filter signals" placeholder="Filter signals" size="18"><span id="results" class="small"></span>'+btn('Clear','clear','flat thin')+'</div></div><div id="data"></div>';
+ return top+'<div class="layout"><nav>'+nav+'</nav><div class="work">'+body+'</div></div>';
+}
+function updateTable(){
+ const list=rows.map((r,i)=>i).filter(i=>rows[i].slice(0,7).join(' ').toLowerCase().includes(filter.toLowerCase()));
+ $('results').textContent=list.length+' of '+rows.length;
+ if(!list.length){$('data').innerHTML='<div class="empty"><h2>0 of 6 shown</h2>'+btn('Clear filters','clear','outline')+'</div>';return}
+ if(!list.includes(selected))selected=list[0];
+ let t='<div class="tablewrap"><table><thead><tr>'+['Signal','Value','Unit','Source','Rate','Age','Trend','Status'].map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>';
+ for(let i of list){
+  const r=rows[i],off=state==='offline'||state==='closed';
+  t+='<tr data-row="'+i+'" tabindex="0" aria-selected="'+(i===selected)+'" class="'+(off?'closed ':'')+(i===selected?'selected':'')+'">'+r.slice(0,6).map((s,k)=>'<td>'+(off&&k===4?'—':off&&k===5?'12 s':s)+'</td>').join('')+'<td><svg viewBox="0 0 72 20" class="trend" aria-hidden="true"><polyline points="'+r[7]+'" stroke="currentColor" fill="none" stroke-width="1.8"/></svg></td><td>'+(off?'Stale':state==='replay'?'Replay':'Live')+'</td></tr>';
+ }
+ const r=rows[selected];
+ t+='</tbody></table></div><div class="flex inspect"><b>'+r[3]+' · PGN '+r[6]+'</b><div class="spacer"></div>'+btn(pinned.has(selected)?'Unpin':'Pin','pin','flat thin')+btn(detail==='chart'?'Hide chart':'Chart','chart','flat thin','graph')+btn(detail==='packet'?'Hide packet':'Show packet','packet','outline thin')+btn('Source','source','flat thin')+'</div>';
+ if(detail==='packet')t+='<div class="detail">Helm · '+r[3]+' · PGN '+r[6]+' · Sequence '+(12480-selected)+'<br><code>'+r[0]+' = '+r[1]+' '+r[2]+'</code></div>';
+ if(detail==='chart')t+='<div class="detail"><b>'+r[0]+' · '+r[3]+'</b> · Last minute <svg style="width:160px;height:40px" viewBox="0 0 72 20"><polyline points="'+r[7]+'" stroke="#066165" fill="none" stroke-width="1.2"/></svg> '+r[1]+' '+r[2]+'</div>';
+ $('data').innerHTML=t;
+}
+function modal(title,message,actions=''){
+ $('modalHeading').textContent=title;$('description').textContent=message;
+ $('choices').innerHTML=actions+btn(actions?'Cancel':'Close','close','');
+ if(!$('dialog').open)$('dialog').showModal();
+ if(state==='polling'||state==='polled')$('choices').insertAdjacentHTML('beforeend',btn('Stop polling',state==='polling'?'rec':'saved','','stop'));
+}
+function handle(action){
+ if(action==='close')return $('dialog').close();
+ if(scenarios[action])return go(action);
+ if(action==='open')return modal('Open recording','Sea trial · 24 Sep · 18 min · 1 interruption. Open the sample at its last viewed position.',btn('Replay','replay','primary'));
+ if(action==='save'){
+  returnTo=state==='start'?'waiting':state==='polled'?'polling':'rec';
+  return modal('Choose a new recording file','Helm.marine · All live inputs, including inputs connected later. This walkthrough simulates the file choice. Use Scenario to try data arrival, interruption or disk failure.',btn('Use sample file',returnTo,'primary'));
+ }
+ if(action==='end'||action==='finish'){
+  const remain=action==='finish';
+  if(state==='offline'&&remain)return go('closed');
+  if(state==='rec'&&remain)return go('saved');
+  const msg={waiting:'No packets captured. The file was ready but received no data.',offline:'Saved with an interruption · 12,480 packets. Helm remains offline.',failed:'Recording incomplete · 12,480 packets saved. Review the partial file in Recordings.',polling:'Saved · 131,352 packets.',recovered:'Saved with a 7 s interruption · 131,352 packets.',rec:'Saved · 131,352 packets.'}[state]||'';
+  if(state==='polling'&&remain)return go('polled');
+  go(remain?'live':'start');
+  return modal(remain?'Recording closed':'Disconnected',msg+(remain?' The input configuration remains in Connections.':' All inputs are stopped.'));
+ }
+ if(action==='retry')return modal('Retry Helm','An explicit retry can restore monitoring. The interruption remains in the recording history.',btn('Show recovered example','recovered','primary'));
+ if(action==='clear'){$('filter').value='';filter='';detail='';updateTable();return $('filter').focus()}
+ if(action==='pin'){pinned.has(selected)?pinned.delete(selected):pinned.add(selected);return updateTable()}
+ if(action==='packet'||action==='chart'){detail=detail===action?'':action;return updateTable()}
+ if(action.startsWith('page')){
+  const index=Number(action.slice(4));
+  if(index===1)return;
+  if(index===7||index===8)return handle(index===7?'library':'tools');
+  return modal(pages[index][0],['Per-input health, missing readings and faults.','','Devices grouped by network, with source identity and local labels.','Packets, timestamps, rejection reasons and grouped payload bytes.','Active and historic faults with links back to readings.','Pinned readings with synchronized time cursors.','Topology, gateways, energy flow, energy history and switching.'][index]+' This design study focuses on the Signals screen.');
+ }
+ if(action==='source')return modal(rows[selected][3]+' · Helm','NMEA 2000 · PGN '+rows[selected][6]+' · '+rows[selected][0]+'. '+notes.source[1]);
+ if(notes[action])return modal(...notes[action]);
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-do]'),row=e.target.closest('tr[data-row]');
+ if(button)return handle(button.dataset.do);
+ if(row){selected=Number(row.dataset.row);detail='';updateTable();document.querySelector('[data-row="'+selected+'"]').focus({preventScroll:true})}
+});
+document.addEventListener('keydown',e=>{
+ if($('dialog').open)return;
+ if(e.key==='Enter'&&e.target.matches('tr[data-row]'))e.target.click();
+ if(e.ctrlKey&&e.key==='k'){e.preventDefault();handle('find')}
+ if(e.ctrlKey&&e.key==='f'&&$('filter')){e.preventDefault();$('filter').focus()}
+});
+go('start');
+</script>
+</body>
+</html>

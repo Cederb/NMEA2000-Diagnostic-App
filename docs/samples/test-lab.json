@@ -1,0 +1,16 @@
+{
+  "Version": 1,
+  "Messages": [
+    {
+      "Pgn": 65315,
+      "Make": "Volvo Penta",
+      "Model": "D12",
+      "Name": "Synthetic lab fixture",
+      "Reference": "Fictional example only",
+      "Signals": [
+        { "Name": "Test oil flow", "Start": 0, "Bits": 16, "Factor": 0.1, "Unit": "L/min", "Indicators": true },
+        { "Name": "Test valve", "Start": 16, "Bits": 2, "Labels": { "0": "Closed", "1": "Open" } }
+      ]
+    }
+  ]
+}

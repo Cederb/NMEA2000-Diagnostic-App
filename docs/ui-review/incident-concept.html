@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline';">
+<title>Investigate a missed update · NMEA 2000 design study</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#142f42;--muted:#51697b;--line:#d5dfe6;--sea:#006e70;--tint:#e1f4f2;--warn:#924600;--pale:#fff2d8}
+body{margin:0;padding:24px;background:#e8eef2;color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{color:inherit;cursor:pointer;background:white;font:inherit;font-weight:600;border:1px solid #b9cad3;border-radius:5px;padding:7px 13px}
+button:hover{background:#f1f8fb;border-color:var(--sea)}
+button:focus-visible,summary:focus-visible{outline:3px solid #1476c8;outline-offset:3px}
+h1,h2,p{margin:0}h1{font-size:23px;line-height:1.25}h2{font-size:15px}
+.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}
+.small,small{font-size:12px;color:var(--muted)}
+main{margin:auto;max-width:1120px}
+.intro{margin:0 0 15px}.intro strong{font-size:15px}.intro button{background:transparent}
+.window{box-shadow:0 5px 25px #21354916;border-radius:9px;overflow:hidden;background:white;container-type:inline-size}
+main.compact{max-width:714px}
+header{background:#102e43;color:#fff;padding:13px 20px}
+.logo{width:26px;height:26px;border:2px solid #74d9cd;border-radius:50%;display:grid;place-items:center}
+.logo:after{content:"";width:8px;height:18px;background:#74d9cd;clip-path:polygon(50% 0,100% 58%,50% 100%,0 58%);transform:rotate(31deg)}
+header b{font-size:16px}header .source{color:#8ce4d9;font-weight:600}
+.bar{padding:10px 20px;border-bottom:1px solid var(--line);background:#f7fafc;gap:18px;font-size:13px;color:var(--muted)}
+.bar b{color:var(--ink)}.bar .flag{color:var(--warn)}
+.split{display:grid;grid-template-columns:282px 1fr}
+aside{background:#f8fafc;border-right:1px solid var(--line);padding:19px 13px}
+aside h2{padding:0 8px 13px}
+.pick{display:block;width:100%;margin-bottom:8px;border-color:var(--line);text-align:left;padding:13px;border-radius:6px;line-height:1.5}
+.pick[aria-pressed=true]{border-color:#449d9a;box-shadow:inset 3px 0 var(--sea);background:#e8f7f5}
+.pick b{display:block;font-size:15px}.pick span{color:var(--muted);font-weight:400;display:block}
+.pick .late{color:var(--warn);font-weight:600;margin-top:8px;font-size:13px}
+.context{margin:21px 8px 0;border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:13px}
+.context b{display:block;color:var(--ink);margin-bottom:7px}
+article{min-width:0;padding:20px 24px}
+.flag{color:var(--warn)}.status{line-height:22px;display:inline-block;padding:0 8px;font-size:12px;font-weight:700;background:var(--pale);color:var(--warn);border-radius:4px}
+#meta{margin-bottom:9px}.lead{margin:7px 0 16px;color:var(--muted);max-width:70ch}
+nav{display:flex;border-bottom:1px solid var(--line);margin:0 0 17px;gap:20px}
+nav button{font-weight:500;border:none;position:relative;border-radius:0;padding:7px 0 10px}
+nav button[aria-pressed=true]{color:var(--sea);box-shadow:inset 0 -3px var(--sea);font-weight:700}
+.timebox{border:1px solid var(--line);border-radius:6px;padding:15px 16px}
+.track{display:grid;grid-template-columns:100px 1fr 78px;align-items:center;gap:10px;margin:17px 0 0;font-size:13px}
+.track .tail{text-align:right;font-weight:600}
+.samples{position:relative;display:block;height:19px;background:#f1f4f7;border-radius:3px;overflow:hidden}
+.samples i{display:block;position:absolute;top:3px;width:3px;height:13px;background:var(--sea);border-radius:1px}
+.samples em{display:block;position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(130deg,#f9dfab,#f9dfab 2px,#fff2d8 2px,#fff2d8 7px);border-left:2px solid #ca7a18}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:5px 88px 0 110px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:17px 0;gap:10px}
+.facts span{display:block;font-size:12px;color:var(--muted);margin:0 0 2px}.facts b{font-size:18px}
+.hint{background:#f1f6fa;padding:12px 14px;border-radius:5px;margin:14px 0}
+.actions{margin-top:14px}
+.primary{background:var(--sea);color:white;border-color:var(--sea)}
+.primary:hover{background:#005e60}
+.data{overflow:auto;max-height:300px;border:1px solid var(--line);border-radius:5px}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:13px;text-align:right}
+th{position:sticky;top:0;font-weight:600;background:#eff4f8;color:#37536a}
+td,th{padding:6px 10px;border-bottom:1px solid #e1e9ee}
+td:last-child,th:last-child{text-align:left}
+tbody tr.selected{background:var(--tint);box-shadow:inset 3px 0 var(--sea)}
+code{font:13px Consolas,monospace}td button{border:0;background:none;text-decoration:underline;color:var(--sea);padding:0}
+#frameDetail{background:#f0f6f9;padding:12px;margin:12px 0 0;border-radius:5px}
+#frameDetail code{display:inline-block;white-space:nowrap}mark{background:#b4e7df;color:#073d42;border-radius:2px}
+footer{padding:10px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.tour{margin:15px 0;font-size:13px;color:var(--muted)}
+@container(max-width:850px){
+.split{display:block}aside{border-right:none;border-bottom:1px solid var(--line);padding:8px 15px;display:flex;gap:8px}
+aside h2,.context,.pick span,.pick .late{display:none}.pick{margin:0;padding:8px 12px}.pick b{font-size:14px}.pick b:before{content:"! ";color:var(--warn)}
+article{padding:15px 18px}.bar{padding:7px 16px;gap:10px}header{padding:10px 16px}h1{font-size:20px}
+.track{margin-top:12px}.facts{margin:12px 0}.lead{margin-bottom:8px}nav{margin-bottom:12px}
+td,th{padding:5px 7px}
+}
+@container(max-width:550px){
+.track{grid-template-columns:67px 1fr 65px;gap:6px}.axis{margin:5px 71px 0 73px}
+.facts b{font-size:15px}.bar .quiet,header time{display:none}.pick{padding:6px 9px}
+}
+@media(max-width:820px){body{padding:9px}.intro p{font-size:12px}}
+</style>
+</head>
+<body>
+<main id="study">
+<div class="intro flex spread">
+ <div><strong>Design study &nbsp; / &nbsp; Investigate an interruption</strong><p class="small">Interactive proposal · Fixed Demo sample · No adapter connection</p></div>
+ <button id="width" aria-pressed="false">Try compact layout</button>
+</div>
+<section class="window" aria-label="Proposed Health workspace">
+<header class="flex spread">
+ <div class="flex"><span class="logo" aria-hidden="true"></span><b>NMEA 2000 Diagnostics</b></div>
+ <div class="flex"><span class="source">Demo snapshot</span><time>07:43:59.142 UTC</time></div>
+</header>
+<div class="bar flex"><b class="flag">2 open findings</b><span>Active sources &nbsp;<b>4 / 4</b></span><span class="quiet">Frame rate &nbsp;<b>36.2 /s</b></span><span>Last frame &nbsp;<b>&lt; 1 ms ago</b></span></div>
+<div class="split">
+<aside>
+ <h2>Needs attention</h2>
+ <button class="pick" data-pgn="127250" aria-pressed="true"><b>Heading overdue</b><span>Coastal GNSS · Source 15</span><span class="late">710 ms since last update</span></button>
+ <button class="pick" data-pgn="129025" aria-pressed="false"><b>Position overdue</b><span>Coastal GNSS · Source 15</span><span class="late">710 ms since last update</span></button>
+ <div class="context"><b>Why is source 15 still active?</b>Both streams have missed a 500 ms deadline. The source stays active until 10 seconds pass without traffic from that address.</div>
+</aside>
+<article>
+ <div id="meta" class="flex"><span class="status">Overdue</span><span id="stream" class="small"></span></div>
+ <h1 id="title"></h1><p id="lead" class="lead"></p>
+ <nav aria-label="Investigation"><button id="diagnose" aria-pressed="true">Diagnosis</button><button id="raw" aria-pressed="false">Frame evidence</button></nav>
+ <div id="overview">
+  <div class="timebox">
+   <div class="flex spread"><h2>Message arrivals</h2><small>Last 2 seconds &nbsp; · &nbsp; Each mark is one frame</small></div>
+   <div id="tracks"></div>
+   <div class="axis"><span>−2 s</span><span>−1 s</span><span>Now</span></div>
+  </div>
+  <div class="facts">
+   <div><span>Last valid value</span><b id="last"></b></div>
+   <div><span>Time since update</span><b class="flag">710 ms</b></div>
+   <div><span>Expected within</span><b>500 ms</b></div>
+  </div>
+  <div id="next" class="hint"></div>
+  <div class="actions flex spread"><button id="locate" class="primary"></button><span class="small">Source timeout &nbsp; 10 s &nbsp; · &nbsp; Still active</span></div>
+ </div>
+ <div id="frames" hidden>
+  <div class="flex spread" style="margin-bottom:10px"><b id="filter"></b><button id="scope" aria-pressed="false"></button></div>
+  <div class="data"><table><thead><tr><th>Frame</th><th>Time UTC</th><th>Source</th><th>PGN</th><th>Data · hex</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div id="frameDetail" aria-live="polite"></div>
+  <div class="actions flex spread"><button id="back">← Back to finding</button><button id="reset">Return to last good frame</button></div>
+ </div>
+</article>
+</div>
+<footer class="flex spread"><span>Capture continuity &nbsp; · &nbsp; No recorded gap in this sample</span><span>Demo &nbsp; / &nbsp; UTC &nbsp; / &nbsp; 250 kbit/s</span></footer>
+</section>
+<p class="tour">Select a finding, then inspect its last good frame. Compare the two heading sources or narrow the table to source 15. All data shown are synthetic.</p>
+</main>
+<script>
+// Synthetic Demo excerpt from the C# preview. The last two seconds of heading and position frames.
+const frames=[
+ [582,"07:43:57.239",35,127250,"0x19F11223","7F E0 7D FF 7F FF 7F FC"],
+ [583,"07:43:57.239",15,127250,"0x19F1120F","7F 35 7E FF 7F FF 7F FC"],
+ [584,"07:43:57.239",15,129025,"0x19F8010F","34 7C 58 23 FA 97 BA 0A"],
+ [585,"07:43:57.333",35,127250,"0x19F11223","80 A6 7D FF 7F FF 7F FC"],
+ [586,"07:43:57.333",15,127250,"0x19F1120F","80 FB 7D FF 7F FF 7F FC"],
+ [587,"07:43:57.333",15,129025,"0x19F8010F","40 7C 58 23 00 98 BA 0A"],
+ [589,"07:43:57.444",35,127250,"0x19F11223","81 6D 7D FF 7F FF 7F FC"],
+ [590,"07:43:57.444",15,127250,"0x19F1120F","81 C2 7D FF 7F FF 7F FC"],
+ [591,"07:43:57.444",15,129025,"0x19F8010F","4C 7C 58 23 06 98 BA 0A"],
+ [592,"07:43:57.539",35,127250,"0x19F11223","82 33 7D FF 7F FF 7F FC"],
+ [593,"07:43:57.540",15,127250,"0x19F1120F","82 88 7D FF 7F FF 7F FC"],
+ [594,"07:43:57.540",15,129025,"0x19F8010F","58 7C 58 23 0C 98 BA 0A"],
+ [598,"07:43:57.634",35,127250,"0x19F11223","83 FA 7C FF 7F FF 7F FC"],
+ [599,"07:43:57.634",15,127250,"0x19F1120F","83 4F 7D FF 7F FF 7F FC"],
+ [600,"07:43:57.634",15,129025,"0x19F8010F","64 7C 58 23 12 98 BA 0A"],
+ [601,"07:43:57.744",35,127250,"0x19F11223","84 C0 7C FF 7F FF 7F FC"],
+ [602,"07:43:57.744",15,127250,"0x19F1120F","84 15 7D FF 7F FF 7F FC"],
+ [603,"07:43:57.744",15,129025,"0x19F8010F","70 7C 58 23 18 98 BA 0A"],
+ [605,"07:43:57.836",35,127250,"0x19F11223","85 87 7C FF 7F FF 7F FC"],
+ [606,"07:43:57.836",15,127250,"0x19F1120F","85 DC 7C FF 7F FF 7F FC"],
+ [607,"07:43:57.836",15,129025,"0x19F8010F","7C 7C 58 23 1E 98 BA 0A"],
+ [608,"07:43:57.944",35,127250,"0x19F11223","86 4D 7C FF 7F FF 7F FC"],
+ [609,"07:43:57.944",15,127250,"0x19F1120F","86 A2 7C FF 7F FF 7F FC"],
+ [610,"07:43:57.944",15,129025,"0x19F8010F","88 7C 58 23 24 98 BA 0A"],
+ [612,"07:43:58.037",35,127250,"0x19F11223","87 14 7C FF 7F FF 7F FC"],
+ [613,"07:43:58.037",15,127250,"0x19F1120F","87 69 7C FF 7F FF 7F FC"],
+ [614,"07:43:58.037",15,129025,"0x19F8010F","94 7C 58 23 2A 98 BA 0A"],
+ [617,"07:43:58.135",35,127250,"0x19F11223","88 DA 7B FF 7F FF 7F FC"],
+ [618,"07:43:58.135",15,127250,"0x19F1120F","88 2F 7C FF 7F FF 7F FC"],
+ [619,"07:43:58.135",15,129025,"0x19F8010F","A0 7C 58 23 30 98 BA 0A"],
+ [621,"07:43:58.244",35,127250,"0x19F11223","89 A1 7B FF 7F FF 7F FC"],
+ [622,"07:43:58.244",15,127250,"0x19F1120F","89 F6 7B FF 7F FF 7F FC"],
+ [623,"07:43:58.244",15,129025,"0x19F8010F","AC 7C 58 23 36 98 BA 0A"],
+ [624,"07:43:58.340",35,127250,"0x19F11223","8A 68 7B FF 7F FF 7F FC"],
+ [625,"07:43:58.340",15,127250,"0x19F1120F","8A BD 7B FF 7F FF 7F FC"],
+ [626,"07:43:58.340",15,129025,"0x19F8010F","B8 7C 58 23 3C 98 BA 0A"],
+ [628,"07:43:58.431",35,127250,"0x19F11223","8B 30 7B FF 7F FF 7F FC"],
+ [629,"07:43:58.431",15,127250,"0x19F1120F","8B 85 7B FF 7F FF 7F FC"],
+ [630,"07:43:58.431",15,129025,"0x19F8010F","C4 7C 58 23 42 98 BA 0A"],
+ [631,"07:43:58.541",35,127250,"0x19F11223","8C F7 7A FF 7F FF 7F FC"],
+ [635,"07:43:58.635",35,127250,"0x19F11223","8D BF 7A FF 7F FF 7F FC"],
+ [636,"07:43:58.730",35,127250,"0x19F11223","8E 88 7A FF 7F FF 7F FC"],
+ [638,"07:43:58.839",35,127250,"0x19F11223","8F 50 7A FF 7F FF 7F FC"],
+ [639,"07:43:58.938",35,127250,"0x19F11223","90 19 7A FF 7F FF 7F FC"],
+ [641,"07:43:59.031",35,127250,"0x19F11223","91 E3 79 FF 7F FF 7F FC"],
+ [644,"07:43:59.141",35,127250,"0x19F11223","92 AD 79 FF 7F FF 7F FC"]
+];
+const el=id=>document.getElementById(id);
+const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on));
+let pgn=127250,selected=629,solo=false;
+function decode(row){
+ const bytes=row[5].split(' ').map(b=>parseInt(b,16));
+ if(row[3]===127250)return ((bytes[1]+256*bytes[2])*0.0001*180/Math.PI).toFixed(1)+'° true';
+ const v=new DataView(Uint8Array.from(bytes).buffer);
+ return (v.getInt32(0,true)*1e-7).toFixed(5)+'° N, '+(v.getInt32(4,true)*1e-7).toFixed(5)+'° E';
+}
+function focusFrame(){return pgn===127250?629:630}
+function track(src){
+ const marks=frames.filter(f=>f[2]===src&&f[3]===pgn).map(f=>{
+  const ms=(Number(f[1].slice(6))-57.142)*1000;
+  return '<i style="left:calc('+(ms/20).toFixed(2)+'% - 2px)"></i>';
+ }).join('');
+ const target=src===15;
+ return '<div class="track"><b>Source '+src+'</b><span class="samples" aria-hidden="true">'+marks+(target?'<em style="left:64.6%"></em>':'')+'</span><span class="tail '+(target?'flag':'')+'">'+(target?'Overdue':'Updating')+'</span></div>';
+}
+function showFinding(){
+ const heading=pgn===127250;
+ selected=focusFrame();solo=false;
+ document.querySelectorAll('.pick').forEach(b=>pressed(b,Number(b.dataset.pgn)===pgn));
+ el('title').textContent=heading?'Heading updates stopped on source 15':'Position updates stopped on source 15';
+ el('stream').textContent='Coastal GNSS   /   PGN '+pgn+(heading?'   /   True north':'   /   Rapid position');
+ el('lead').textContent=heading?'Source 35 sent seven more heading updates after the last one from source 15. Other network traffic continued.':'The same device also missed its heading deadline. No second position source appears in this sample.';
+ el('tracks').innerHTML=track(15)+(heading?track(35):'');
+ el('last').textContent=decode(frames.find(f=>f[0]===selected));
+ el('last').style.fontSize=heading?'':'14px';
+ el('locate').textContent='Inspect frame #'+selected+'  →';
+ el('next').innerHTML='<b>Next check</b> &nbsp; '+(heading?'Check whether position from the same device stopped at the same time. Compare the last timestamps before drawing a conclusion about the device.':'Check the source’s other PGNs and look for an address change. Two missed updates alone cannot identify the cause.');
+ changeView(false);
+}
+function displayRows(){
+ const visible=frames.filter(f=>f[3]===pgn&&(!solo||f[2]===15)).reverse();
+ if(!visible.some(f=>f[0]===selected))selected=focusFrame();
+ const row=visible.find(f=>f[0]===selected);
+ el('scope').hidden=pgn!==127250;
+ el('scope').textContent=solo?'Show both sources':'Only source 15';
+ pressed(el('scope'),solo);
+ el('filter').textContent='PGN '+pgn+'   ·   '+visible.length+' frames in 2 s';
+ el('rows').innerHTML=visible.map(f=>'<tr class="'+(f[0]===selected?'selected':'')+'"><td><button data-frame="'+f[0]+'" aria-pressed="'+(f[0]===selected)+'">#'+f[0]+'</button></td><td>'+f[1]+'</td><td>'+f[2]+'</td><td>'+f[3]+'</td><td><code>'+f[5]+'</code></td></tr>').join('');
+ const b=row[5].split(' ');
+ const value=pgn===127250?b[0]+' <mark>'+b.slice(1,3).join(' ')+'</mark> '+b.slice(3).join(' '):'<mark>'+row[5]+'</mark>';
+ el('frameDetail').innerHTML='<b>#'+selected+' &nbsp; · &nbsp; '+decode(row)+'</b> &nbsp; '+(selected===focusFrame()?'Last update from source 15':'Source '+row[2])+'<br><code>'+row[4]+' &nbsp; '+value+'</code>';
+ const focused=document.querySelector('tr.selected');
+ const box=document.querySelector('.data');
+ box.scrollTop+=focused.getBoundingClientRect().top-box.getBoundingClientRect().top-box.clientHeight/2;
+}
+function changeView(raw){
+ el('overview').hidden=raw; el('frames').hidden=!raw;
+ pressed(el('diagnose'),!raw);pressed(el('raw'),raw);
+ if(raw)displayRows();
+}
+document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{pgn=Number(b.dataset.pgn);showFinding()});
+el('rows').onclick=e=>{const b=e.target.closest('button');if(b){selected=Number(b.dataset.frame);displayRows();document.querySelector('tr.selected button').focus({preventScroll:true})}};
+el('width').onclick=()=>{const compact=el('study').classList.toggle('compact');pressed(el('width'),compact);el('width').textContent=compact?'Try wide layout':'Try compact layout';if(!el('frames').hidden)displayRows()};
+el('scope').onclick=()=>{solo=!solo;displayRows()};
+el('reset').onclick=()=>{selected=focusFrame();displayRows()};
+el('diagnose').onclick=()=>changeView(false);
+el('raw').onclick=()=>changeView(true);
+el('locate').onclick=()=>{selected=focusFrame();changeView(true);el('raw').focus({preventScroll:true})};
+el('back').onclick=()=>{changeView(false);el('diagnose').focus({preventScroll:true})};
+showFinding();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+unit,fc,address,type,order,metric,symbol,scale,offset,states
+1,4,12544,U16,BE,solar.voltage,V,0.01,0,
+1,4,12545,U16,BE,solar.current,A,0.01,0,
+1,4,12546,U32,SWAP,solar.power,W,0.01,0,
+1,4,12556,U16,BE,load.voltage,V,0.01,0,
+1,4,12557,U16,BE,load.current,A,0.01,0,
+1,4,12558,U32,SWAP,load.power,W,0.01,0,
+1,4,12570,U16,BE,battery.soc,%,1,0,
+1,4,12801,BIT0,BE,charger.running,,1,0,0=Standby|1=Running
+1,4,12801,BIT1,BE,charger.fault,,1,0,0=Normal|1=!Controller fault

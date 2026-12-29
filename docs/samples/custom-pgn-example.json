@@ -1,0 +1,21 @@
+{
+  "Version": 1,
+  "PGNs": [
+    {
+      "PGN": 130999,
+      "Id": "demoCabinMonitor",
+      "Description": "Synthetic cabin monitor",
+      "Notes": "Example format only. Replace with your own verified definitions.",
+      "Type": "Single",
+      "Length": 8,
+      "Fields": [
+        { "Name": "Device code", "BitOffset": 0, "BitLength": 16, "Match": 39679 },
+        { "Name": "Zone", "BitOffset": 16, "BitLength": 8, "Key": true },
+        { "Name": "Temperature", "BitOffset": 24, "BitLength": 16,
+          "Signed": true, "Resolution": 0.01, "Unit": "°C", "UnknownValue": 32767 },
+        { "Name": "Fan", "BitOffset": 40, "BitLength": 2,
+          "Labels": { "0": "Off", "1": "On" }, "UnknownValue": 3 }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,69 @@
 # NMEA2000 Diagnostics
 
+**[Preview 72 · From overnight monitoring to repair verification](docs/development/previews67-72.md)** · Set up a [passive background watch](docs/development/watch-window67.md), [search long recordings](docs/development/history68.md), trace [equipment relationships](docs/development/topology69.md) and review [recurring faults](docs/development/operating70.md). [Workshop procedures](docs/development/procedures71.md) check bus, instrument and alarm responses. Agents can [save an investigation](docs/development/investigation72.md) across recordings.
+
+**[Previews 65–66 · Inspect instruments and investigate with an agent](docs/development/agent66.md)** · Calibrate a dial, numeric display or lamp, compare it with a bus signal and analyze alarm pulses. Agents can review incidents, compare a baseline and assemble packet and media references in one case. [Instrument guide](docs/development/panel65.md) · [Windows build](docs/CSHARP_PREVIEW.md) · [Release checks](docs/development/previews61-66.md)
+
+**[Previews 63–64 · Investigate faults and compare a healthy vessel](docs/INVESTIGATIONS.md)** · Trace possible causes to packets, compare signal behavior and equipment versions, then inspect synchronized footage. [Try the generated boat example](docs/development/example63.md)
+
+**[Previews 61–62 · Marine flight recorder](docs/FLIGHT_RECORDER.md)** · Select live inputs in **Tools → Incident monitor…**. Trigger synchronized packet and optional media capture on changes, missing messages or a sequence of conditions. **Review incidents…** opens saved events at their trigger times and can recover interrupted recordings.
+
+**[Preview 60 · Test equipment and document the results](docs/CSHARP_PREVIEW.md#test-and-document-equipment)** · Run a timed [equipment test](docs/development/equipment57.md), ask an [MCP agent to measure a response](docs/development/agent58.md), capture intermittent faults with the [incident monitor](docs/development/monitor59.md) and prepare a [PDF or HTML service report](docs/development/report60.md). [Previews 55–60 and verification](docs/development/previews55-60.md)
+
+**[Previews 55–56 · Capture quality and diagnostic timeline](docs/MEDIA.md)** · Set camera resolution, frame rate and microphone gain, check timing and spectrum, measure device delays, then use **Timeline…** to compare signals, faults and media. [Match a packet to an observation with MCP](docs/MCP.md#match-a-packet-to-a-camera-frame-or-sound)
+
+**[Preview 54.1 · Offline camera and microphone capture](docs/MEDIA.md)** · Select **Tools → Camera & microphone… → Find devices**. The single Windows executable includes a static [FFmpeg](https://ffmpeg.org/) 9.1 CLI under [LGPL 2.1 or later](https://spdx.org/licenses/LGPL-2.1-or-later.html). [Corresponding source, licenses and rebuild instructions](third_party/ffmpeg-9.1-lgpl-win-x64.zip) · [Distribution notes](docs/FFMPEG.md) · [Windows x64 build](docs/CSHARP_PREVIEW.md)
+
+**[Preview 53 · Camera and microphone troubleshooting](docs/MEDIA.md)** · Use **Tools → Camera & microphone…** to record either track or both alongside a bus capture. Review images and audio at the replay cursor, or explicitly share selected live or recorded tracks with an agent. [Windows x64 build](docs/CSHARP_PREVIEW.md) · [MCP guide](docs/MCP.md) · [Implementation plan and reviews](docs/development/preview53-media.md)
+
+**[Preview 52 · Interactive MCP output](docs/MCP_OUTPUT.md)** · Approve one attached desktop client for a bounded bench session. The agent can send, decode replies and choose follow-up messages within your limits. Use **Tools → Active output… → Review output → MCP session…**. [Windows x64 build](docs/CSHARP_PREVIEW.md) · [MCP guide](docs/MCP.md)
+
+**[Preview 51 · Active output on an isolated bench](docs/ACTIVE_OUTPUT.md)** · Use **Tools → Active output…** to prepare a timed sequence from a recording, manual messages or a simulated instrument. Review the target and messages locally before each run. Monitoring and virtual simulation work independently. [Windows x64 build](docs/CSHARP_PREVIEW.md) · [Hardware limits and verification](docs/ACTIVE_OUTPUT.md#verification)
+
+**[Preview 50 · Monitor, record and investigate marine networks](docs/VESSEL_WORKSPACE.md)** · Choose **Connect & monitor** or **Connect & record…**. Inspect file progress and active requests independently, compare signals, replay multi-part recordings and use protocol tools during a live session. [Windows x64 build](docs/CSHARP_PREVIEW.md) · [Changes and verification](docs/development/preview50-results.md)
+
+**[Preview 41 · Investigate with an AI agent](docs/MCP.md)** · Open **Tools → AI sharing…** to copy a configuration and starter prompt. Trace a finding to packets, compare both sides of a gateway or scan a recording without moving playback. [Windows x64 build](docs/CSHARP_PREVIEW.md) · [MCP review and verification](docs/development/preview41-mcp-review.md)
+
+**[Preview 40 · Find equipment and trace faults](docs/VESSEL_WORKSPACE.md)** · Search for your device with **Ctrl+K**, review the setup before starting, then open a finding and jump to its first observation. Both offline examples are under **Tools → Examples**. [Windows x64 build](docs/CSHARP_PREVIEW.md) · [Interface review and verification](docs/development/preview40-ui-review.md)
+
+**[Preview 39 · Marine gateways and serial workshop](docs/SERIAL_WORKSHOP.md)** · Choose **Tools → Examples → Serial workshop** to compare 16 simulated inputs. Connect Yacht Devices gateways, identify unknown serial traffic and inspect batteries, wind instruments, engines and auxiliaries. [Modbus maps](docs/MODBUS.md) · [Windows x64 build](docs/CSHARP_PREVIEW.md) · [Previews 31–39 and verification](docs/development/previews-31-39.md)
+
+**[Preview 30 · USB-RS485](docs/USB_RS485.md)** · Connect an instrument through a Windows COM port. Listen to existing Modbus RTU reads or explicitly start polling one holding register. [Windows x64 build](docs/CSHARP_PREVIEW.md)
+
+**[Preview 29 · Find tools and trace faults](docs/VESSEL_WORKSPACE.md)** · Search for a tool or PGN before connecting. Follow a selected network to its findings, readings, equipment and raw traffic. Hold a packet list while recording continues. [Windows x64 build](docs/CSHARP_PREVIEW.md) · [UI review and verification](docs/development/preview29-ui-review.md)
+
+**[Preview 28 · Vessel workspace](docs/VESSEL_WORKSPACE.md)** · Choose **Manage inputs** or **Open recordings** on Start. Manage USB, Ethernet and RS485 sources independently, save a stopped vessel setup, trace sources in **Topology** and pin instruments to **Dashboard**. **Single bus** opens the specialist analyzers. [Windows x64 build](docs/CSHARP_PREVIEW.md) · [Previews 23–28 and verification](docs/development/previews-23-28.md)
+
+**[Preview 22 · Waveshare USB and Ethernet](docs/WAVESHARE.md)** · Choose **Adapters…** for dual-channel USB-CAN-B, USB-CAN-FD / FD-B, 2-CH-CAN-TO-ETH and both CAN FD Ethernet converters. Add 2-, 4- or 8-channel RS485 servers in **Marine** for serial streams, Modbus TCP or RTU over TCP. [Verification and pending hardware checks](docs/development/preview22-results.md)
+
+**[Preview 21 · CAN adapter manager](docs/ADAPTERS.md)** · Select **Adapters…** to choose CANable serial firmware, LAWICEL-style SLCAN, Seeed Studio, Waveshare, candleLight / gs_usb, PEAK PCAN-USB or Kvaser CANlib. Raw CAN supports CANable 2.0 FD capture and replay. [Verification and hardware checks](docs/development/preview21-results.md)
+
+**[Preview 20 · FYSETC UCAN and candleLight](docs/UCAN.md)** · In the current C# desktop app, click **Adapters…**, select **UCAN** and check **Silent** before connecting. Capture NMEA 2000, J1939, battery or raw CAN using WinUSB. [Simulation results and pending hardware checks](docs/development/preview20-results.md)
+
+**[Preview 19 · CAN test bench](docs/TEST_BENCH.md)** · Choose **Test bench** from Home. Combine simulated instruments, navigation and wind, replay selected reports or define custom NMEA 2000, J1939 and raw CAN signals. [Seven bench tools](docs/MCP.md#test-bench-tools) support agent-driven scenarios. Preview 19 supported virtual operation only. [Verification](docs/development/preview19-results.md)
+
+**[Try the C# desktop preview](docs/CSHARP_PREVIEW.md)** · Windows x64 · Run Demo without an adapter, open a v1.1 recording, inspect devices and live values, investigate missing streams or export a redacted report. The preview is built locally. The download below still supplies the PowerShell release.
+
+**[Preview 16 · Desktop workflows and AI access](docs/CSHARP_PREVIEW.md)** · Press **Ctrl+K** to find a task or PGN. Choose **Vessel setup → Gateway demo** to trace a translation error. [AI sharing](docs/MCP.md) provides a local MCP server for recordings and an optional connection to a shared Marine window.
+
+[UI review](docs/development/preview16-ui-review.md) · [MCP design and review](docs/development/mcp-plan.md) · [Preview 16 verification](docs/development/preview16-results.md)
+
+**[Preview 15 · Marine diagnostics](docs/MARINE_DIAGNOSTICS.md)** · Open **Vessel setup → Gateway demo** to compare a J1939 engine with its NMEA 0183 translation. Explore six synchronized inputs, fault history, power and switch changes. Prepare a service report from **Commissioning**.
+
+[Previews 10–15 plan](docs/development/previews-10-15.md) · [Verification and pending hardware checks](docs/development/preview15-results.md) · [Proprietary marine coverage](docs/PROPRIETARY_MARINE.md)
+
+**[Preview 9 · Vessel systems](docs/VESSEL_SYSTEMS.md)** · Choose **Vessel → Vessel demo** to explore 11 simulated devices, compare port and starboard engines, trace readings to CAN frames and build an equipment register. Try the [30-second demo recording](docs/samples/vessel-demo.csv).
+
+**[J1939 marine engines](docs/J1939.md)** · Explore two simulated engines, inspect active and previous faults, search the 28-make guide or open the [twin-engine recording](docs/samples/j1939-engines.csv).
+
+**[J1939 manufacturer extensions and database imports](docs/J1939_EXTENSIONS.md)** · 327 built-in field definitions, local DBC and Digital Annex imports, and a [25-frame import exercise](docs/samples/engine-import-test.csv).
+
+**[Battery / Raw CAN](docs/BATTERY_CAN.md)** · 11 battery profiles, passive capture, matching IDs and a [mixed-width JK recording](docs/samples/jk-v21.csv). See the [multi-protocol architecture and UDS roadmap](docs/development/can-protocols.md).
+
+[PGN catalog](src/Catalog/README.md) · [Victron VE.Can registers](docs/VICTRON.md) · [Custom databases](docs/CUSTOM_PGNS.md) · [Example recording](docs/samples/extension-tour.csv) · [Preview 9 verification](docs/development/preview9-results.md) · [Development plan](docs/DEVELOPMENT_PLAN.md) · [UI review and roadmap](docs/UI_REFINEMENT_PLAN.md)
+
+## Stable PowerShell viewer
+
 A portable Windows desktop viewer for observing a NMEA2000 bus through a
 **Waveshare USB-CAN-A** adapter. It continuously displays received PGNs, their
 latest ages, source-address activity, address claims, and recent CAN frames.
@@ -357,6 +421,8 @@ or NMEA2000 conformance analyzer. The automated checks described below do not
 replace testing with an actual adapter and live network.
 
 ## Run from source
+
+The published release uses Windows PowerShell. The [C# preview guide](docs/CSHARP_PREVIEW.md) covers the separate .NET 11 implementation and its build commands.
 
 Clone the repository on Windows:
 

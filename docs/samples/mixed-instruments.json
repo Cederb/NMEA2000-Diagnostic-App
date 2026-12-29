@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "plan": {
+    "mode": "synthetic",
+    "engine": "both",
+    "target": "gateway",
+    "tolerance": 50,
+    "steps": [
+      {
+        "seconds": 5,
+        "rpm": 800,
+        "secondRpm": 800
+      },
+      {
+        "seconds": 10,
+        "rpm": 800,
+        "endRpm": 2450,
+        "secondRpm": 1500
+      },
+      {
+        "seconds": 5,
+        "rpm": 1400,
+        "secondRpm": 1200
+      }
+    ],
+    "channels": [
+      {
+        "name": "Heading",
+        "format": "n2k",
+        "id": 127250,
+        "bit": 8,
+        "width": 16,
+        "from": 350,
+        "to": 35,
+        "unit": "°",
+        "scale": 0.005729577951308233,
+        "wave": "bearing"
+      },
+      {
+        "name": "True heading",
+        "format": "n2k",
+        "id": 127250,
+        "bit": 56,
+        "width": 2,
+        "from": 0
+      },
+      {
+        "name": "Wind angle",
+        "format": "n2k",
+        "id": 130306,
+        "bit": 24,
+        "width": 16,
+        "from": 42,
+        "to": 74,
+        "unit": "°",
+        "scale": 0.005729577951308233,
+        "wave": "sine",
+        "cycleMs": 10000,
+        "source": 202
+      },
+      {
+        "name": "Wind speed",
+        "format": "n2k",
+        "id": 130306,
+        "bit": 8,
+        "width": 16,
+        "from": 8,
+        "to": 18,
+        "unit": "kn",
+        "scale": 0.019438444924406047,
+        "wave": "sine",
+        "cycleMs": 8000,
+        "source": 202
+      },
+      {
+        "name": "Apparent wind",
+        "format": "n2k",
+        "id": 130306,
+        "bit": 40,
+        "width": 3,
+        "from": 2,
+        "source": 202
+      },
+      {
+        "name": "Course",
+        "format": "n2k",
+        "id": 129026,
+        "bit": 16,
+        "width": 16,
+        "from": 348,
+        "to": 32,
+        "unit": "°",
+        "scale": 0.005729577951308233,
+        "wave": "bearing",
+        "periodMs": 250
+      },
+      {
+        "name": "True course",
+        "format": "n2k",
+        "id": 129026,
+        "bit": 8,
+        "width": 2,
+        "from": 0,
+        "periodMs": 250
+      },
+      {
+        "name": "Ground speed",
+        "format": "n2k",
+        "id": 129026,
+        "bit": 32,
+        "width": 16,
+        "from": 5,
+        "to": 8,
+        "unit": "kn",
+        "scale": 0.019438444924406047,
+        "periodMs": 250
+      },
+      {
+        "name": "Depth",
+        "format": "n2k",
+        "id": 128267,
+        "bit": 8,
+        "width": 32,
+        "from": 20,
+        "to": 6,
+        "unit": "m",
+        "scale": 0.01,
+        "periodMs": 1000,
+        "priority": 3,
+        "source": 203
+      },
+      {
+        "name": "J1939 engine",
+        "format": "j1939",
+        "id": 61444,
+        "bit": 24,
+        "width": 16,
+        "from": 800,
+        "to": 1500,
+        "unit": "rpm",
+        "scale": 0.125,
+        "priority": 3
+      },
+      {
+        "name": "Aux pressure",
+        "format": "can11",
+        "id": 256,
+        "bit": 0,
+        "width": 16,
+        "from": 2,
+        "to": 5,
+        "unit": "bar",
+        "scale": 0.1
+      },
+      {
+        "name": "Aux indicator",
+        "format": "can11",
+        "id": 256,
+        "bit": 16,
+        "width": 1,
+        "from": 0,
+        "to": 1,
+        "wave": "step"
+      }
+    ]
+  }
+}
