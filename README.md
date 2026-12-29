@@ -1,94 +1,95 @@
 # NMEA2000 Diagnostics
 
-Monitor **NMEA 2000, J1939, NMEA 0183 and Modbus** traffic on your boat. Record video and sound alongside the data, replay an alarm and trace a gauge reading back to its original packet.
+**Monitor, record and troubleshoot marine electronics from a Windows laptop.** View NMEA 2000, J1939, battery CAN, NMEA 0183 and Modbus traffic together across **up to 16 inputs**. Compare what an engine controller sends with what reaches the helm, capture an intermittent fault or test a gauge without running the engine.
 
-**[Download the workshop ZIP](https://github.com/Cederb/NMEA2000-Diagnostic-App/releases/download/v2.0.0-preview.72/Marine-Diagnostics-Preview-72-win-x64.zip)** · **[Download the standalone EXE](https://github.com/Cederb/NMEA2000-Diagnostic-App/releases/download/v2.0.0-preview.72/NMEA2000Diagnostics-2.0.0-preview.72-win-x64.exe)** · [Release notes and checksums](https://github.com/Cederb/NMEA2000-Diagnostic-App/releases/tag/v2.0.0-preview.72)
+**[Download the Windows x64 app](https://github.com/Cederb/NMEA2000-Diagnostic-App/releases/download/v2.0.0-preview.72/NMEA2000Diagnostics-2.0.0-preview.72-win-x64.exe)** · [Preview 72 release notes and checksums](https://github.com/Cederb/NMEA2000-Diagnostic-App/releases/tag/v2.0.0-preview.72) · [Supported hardware](#supported-hardware)
 
-**Preview 72 for Windows x64** runs offline without an installer. Choose the ZIP to try the examples. It includes the same EXE, two simulated recordings with video and sound, and a healthy baseline.
+The portable EXE runs offline without an installer or a separate .NET runtime. To [inspect one bus](docs/VESSEL_WORKSPACE.md#inspect-or-record-one-bus), select the interface, channel and protocol, then choose **Connect & monitor** or **Connect & record…**.
 
-![Diagnostic timeline showing a drop from 12.6 to 9.2 volts, the simulated instrument panel and two alarm pulses. Markers A and B are 300 milliseconds apart.](docs/screenshots/preview72-timeline.png)
+[Live diagnostics](#live-diagnostics) · [Protocols](#protocols-and-decoders) · [Recording and replay](#recording-and-replay) · [Bench testing](#bench-testing-and-active-output) · [AI integration](#ai-integration-with-mcp)
 
-*In this simulation, the voltage drops from 12.6 to 9.2 V. The display changes after 200 ms. The lamp and alarm respond after 300 ms.*
+![Vessel overview with propulsion, transmission, electrical, batteries, tanks, navigation, weather, depth, steering, AIS, digital switching and generator readings](docs/screenshots/preview72-vessel-overview.png)
 
-## Reproduce the fault without hardware
+*The [vessel dashboard](docs/VESSEL_SYSTEMS.md) groups readings by system. Select a system to compare instruments, inspect a signal or find its source. Screenshots use simulated traffic.*
 
-1. Extract the **workshop ZIP**, run the EXE and choose **Open recording…**. Open `Boat-investigation/Incident.marine`. Keep the companion files beside it.
-2. Pause replay and open **Timeline… → Signals…**. Select **Voltage** for the test battery on **Bridge**.
-3. Mark the drop at 12 seconds with **Set A**. Step forward with **+100 ms** until the lamp comes on. Choose **Set B** to measure the delay.
-4. Choose **Listen 2 s** to hear both alarm pulses. Use **Inspect packet** to see the traffic at the cursor.
+## Live diagnostics
 
-<details>
-<summary><strong>Check the gauge, lamp and alarm automatically</strong></summary>
+- **Identify devices** from address claims, model, serial number and firmware when reported. The [vessel topology view](docs/development/topology69.md) shows address changes and the packets behind each proposed gateway link.
+- **Monitor network health** with frame rates, estimated bus load, update intervals, jitter and the age of each reading. Distinguish an equipment alarm from a missing update or a gap in capture.
+- **Compare instruments** by charting port and starboard engine readings or pairing the same signal across two networks. Check values, timing and source packets on both sides of a gateway.
+- **Trace a reading to its source bytes** and bit positions. Filter CAN frames by PGN, source, destination, identifier or byte pattern. Freeze the view while recording continues.
 
-Return to the beginning of the recording and pause. Open **Tools → Equipment tests… → Workshop procedure…** and select **Panel example**. Choose **Rehearse** to simulate the bus traffic. The camera and sound checks remain inconclusive until you select **Check camera / mic** and **Check from cursor** to use the recorded media.
-
-The example passes all eight checks, including the return to 12.6 V and the alarm going quiet.
-
-![Eight passing checks with measured delays for voltage, display digits, warning lamp, alarm and recovery](docs/screenshots/preview71-procedure.png)
-
-To see how the display was read, go to 14 seconds and open **Tools → Inspect instrument panel…**. Select **Seven-segment display → Use boat example** and analyze the last five seconds. The first two images after the drop still show 12.6 V.
-
-![Panel inspector comparing a seven-segment reading with the bus voltage and highlighting the first matching frame](docs/screenshots/preview65-panel.png)
-
-[Workshop walkthrough](docs/development/workshop71.md) · [Calibrate your own instrument](docs/development/panel65.md)
-
-</details>
-
-## Two more simulations to try
-
-Both examples are built into the app. You can run them without an adapter or sample files.
-
-| Does the engine reach 3,000 rpm in time? | Which battery reading changed? |
+| Gateway comparison | Packet inspection |
 | --- | --- |
-| [![Engine simulation with six passes and one missed RPM deadline](docs/screenshots/preview72-deadline.png)](docs/screenshots/preview72-deadline.png) | [![Gateway comparison showing a battery monitor at 72% and a VE.Direct meter at 75%](docs/screenshots/preview72-serial.png)](docs/screenshots/preview72-serial.png) |
-| Open **Tools → Equipment tests…**. Select **Engine panel → Use preset** and **Run simulation**. Change **By (ms)** on step 3 to `1000` and run again. The ramp now misses its deadline. The other six checks pass. | Open **Tools → Examples → Serial workshop**. At seven seconds the battery monitor reads 72% and the VE.Direct meter reads 75%. Compare their source packets, then press **Play**. The readings agree again at ten seconds. |
-| [Try navigation, wind, tanks or J1939](docs/development/equipment57.md) | [Explore the serial workshop](docs/SERIAL_WORKSHOP.md) |
+| [![Engine speed on J1939 and at the bridge diverges by 200 rpm](docs/screenshots/preview72-marine-gateways.png)](docs/screenshots/preview72-marine-gateways.png) | [![Timestamped CAN traffic with the packet behind an engine warning selected](docs/screenshots/preview72-workspace-onset.png)](docs/screenshots/preview72-workspace-onset.png) |
 
-## Connect to your boat
+## Protocols and decoders
 
-Under **Connect a bus**, choose the adapter, channel and protocol. Select **Connect & monitor** for live readings or **Connect & record…** to save traffic from the start. Use **Connections** for additional inputs.
-
-| Equipment | Where to start |
+| Network or equipment | What you can inspect |
 | --- | --- |
-| NMEA 2000 instruments and gateways | [CAN adapters](docs/ADAPTERS.md) · [Yacht Devices Wi-Fi and Ethernet](docs/SERIAL_WORKSHOP.md#yacht-devices-over-wi-fi-or-ethernet) · [PGN catalog](src/Catalog/README.md) |
-| Engines and control units | [J1939 fault codes](docs/J1939.md) · [Manufacturer data and DBC imports](docs/J1939_EXTENSIONS.md) |
-| Batteries, chargers and inverters | [Battery CAN and JK BMS](docs/BATTERY_CAN.md) · [Victron VE.Can](docs/VICTRON.md) · [Serial power systems](docs/SERIAL_POWER.md) |
-| NMEA 0183, AIS and serial instruments | [Serial inputs](docs/SERIAL_INSTRUMENTS.md) · [USB-RS485](docs/USB_RS485.md) · [Modbus RTU](docs/MODBUS.md) |
-| A gauge, lamp or audible alarm | [Synchronize a webcam or microphone with a recording](docs/MEDIA.md) |
+| [NMEA 2000](src/Catalog/README.md) | Navigation, GNSS, wind, depth, steering, propulsion, tanks, digital switching and electrical systems. Search the offline PGN catalog by number, field or manufacturer. |
+| [SAE J1939 engines](docs/J1939.md) | Compare speed, load, coolant temperature, oil pressure and fuel rate by controller. Read active and previous faults (DM1/DM2), lamp states, SPN, FMI and occurrence counts. |
+| [Battery CAN and BMS](docs/BATTERY_CAN.md) | Inspect pack voltage, current, state of charge, cell imbalance, temperatures, limits and alarms where reported. Profiles include JK, Daly, JBD, Pylontech and BYD. |
+| [Victron VE.Can](docs/VICTRON.md) and [VE.Direct](docs/SERIAL_POWER.md) | Look up Victron register IDs, inspect charger and battery values and [track power and energy](docs/MARINE_DIAGNOSTICS.md#energy-and-switching) by meter. |
+| [NMEA 0183 and AIS](docs/MARINE_DIAGNOSTICS.md#legacy-instruments-and-ais) | Decode serial, TCP and UDP traffic. Compare instrument readings with CAN sources and inspect the original sentences. |
+| [Modbus RTU and TCP](docs/MODBUS.md) | Observe existing RTU exchanges, define register maps with units and scaling, or explicitly start read-only polling. |
+| [Other serial instruments](docs/SERIAL_INSTRUMENTS.md) and raw traffic | Inspect Gill wind, B&G Fastnet, J1587 and other supported formats. Keep unknown data for byte-level analysis with raw serial, CAN or CAN FD. |
 
-Check the driver, firmware and listen-only mode for your hardware. See the setup guides for [FYSETC UCAN](docs/UCAN.md), [CANable, PCAN and Kvaser](docs/ADAPTERS.md) and [Waveshare USB and Ethernet](docs/WAVESHARE.md).
+The NMEA 2000 catalog covers **347 distinct PGNs**. Of these, 310 have at least one interpretable layout and 37 are raw-only. Add [custom PGN definitions](docs/CUSTOM_PGNS.md) or import [J1939 DBC, Digital Annex and JSON data](docs/J1939_EXTENSIONS.md) for manufacturer-specific equipment.
 
-**Testing a physical instrument?** On an isolated bench, you can [simulate a sender or replay selected messages](docs/ACTIVE_OUTPUT.md). Review the frames and approve transmission locally. Opening a recording or rehearsing a test sends no traffic.
+| Engine faults and source frames | Individual cell voltages and pack health |
+| --- | --- |
+| [![J1939 active coolant and oil pressure faults beside the controller readings and original frame numbers](docs/screenshots/preview72-engine-faults.png)](docs/screenshots/preview72-engine-faults.png) | [![JK battery cell voltages, deviation from the lowest cell and CAN payloads](docs/screenshots/preview72-cells.png)](docs/screenshots/preview72-cells.png) |
 
-## Track down an intermittent fault
+## Recording and replay
 
-- **Capture the moments before and after a missed update** with the [incident monitor](docs/FLIGHT_RECORDER.md), or [record in the background](docs/development/watch-window67.md) across multiple inputs.
-- **Find each voltage drop** by [searching both workshop recordings](docs/development/history68.md) for readings below 10.5 V. Choose **First per episode** to group 25 low readings into one event.
-- **Trace the source** through [device identities and address changes](docs/development/topology69.md). Compare [recurring faults](docs/development/operating70.md) with a healthy run and [export a service report](docs/development/report60.md) as PDF or HTML.
+Record all connected inputs to a timestamped `.marine` session. Display filters leave the recording intact. [Replay and bookmark](docs/VESSEL_WORKSPACE.md#review-a-recording) events, compare sessions or recover a copy of an interrupted recording.
 
-<details>
-<summary><strong>See the simulated equipment map and recurring faults</strong></summary>
+- **Capture intermittent faults** with the [incident monitor](docs/FLIGHT_RECORDER.md). Keep the seconds before and after a threshold crossing, a missing message or a sequence of events.
+- **Record unattended** with [background monitoring](docs/development/watch-window67.md), automatic file rotation, disk limits and optional reconnects.
+- **Search [indexed recording history](docs/development/history68.md)** for voltage drops or pauses in a heading stream. Group [recurring faults](docs/development/operating70.md) and jump to the original packets.
+- **Compare with a [healthy vessel baseline](docs/INVESTIGATIONS.md)** to spot changes in devices, firmware, update rates and readings.
 
-![Vessel topology showing the test heading source, a possible gateway and supporting address claims](docs/screenshots/preview69-topology.png)
+### Synchronized video and audio
 
-*Select a source to inspect its address claims. A proposed gateway link is a lead to investigate.*
+Record a [webcam or microphone](docs/MEDIA.md) alongside bus traffic. Review packets, charts, video and sound on one timeline. [Measure response times](docs/development/panel65.md) by tracking a dial, reading a numeric display or detecting a warning lamp or alarm tone.
 
-![Recurring voltage drops, alerts and pauses in heading updates grouped across three simulated recordings](docs/screenshots/preview70-faults.png)
+![Synchronized timeline with battery voltage, packet activity, panel video, an audio waveform and two timing cursors](docs/screenshots/preview72-timeline.png)
 
-*In this separate three-recording example, a voltage drop and interrupted heading updates appear together. Select a row to inspect the packets behind it.*
+## Bench testing and active output
 
-</details>
+Build [repeatable tests](docs/TEST_BENCH.md) for engine gauges, navigation displays, wind instruments, tanks and power systems. Combine ramps, warnings, missing updates and recovery. Define custom fields in standard or extended CAN frames.
 
-## Investigate with an AI agent
+- **Rehearse virtually** to check how the app encodes and decodes each step without transmitting.
+- **Drive an isolated bench** with [reviewed messages, simulated traffic or a filtered recording](docs/ACTIVE_OUTPUT.md). Adjust replay speed, select PGNs or sources, and edit selected CAN payload bytes before transmission.
+- **Verify the response** with [timed checks](docs/development/procedures71.md) against independent bus readings, camera images or sounds. Record passes, failures and inconclusive results.
 
-Use the built-in [Model Context Protocol (MCP) server](docs/MCP.md) to review saved recordings or follow a shared live session. Open **Tools → AI sharing…** to copy the [offline demo configuration](docs/MCP.md#start-with-the-offline-demo). For the example below, [configure the workshop recording](docs/development/investigation72.md) with its simulated video and audio.
+| Navigation and wind signal editor | Timed equipment checks |
+| --- | --- |
+| [![Test bench editor for heading, position, course, speed and wind](docs/screenshots/preview72-bench-signals.png)](docs/screenshots/preview72-bench-signals.png) | [![Workshop procedure showing expected readings, measured values and response delays](docs/screenshots/preview71-procedure.png)](docs/screenshots/preview71-procedure.png) |
 
-> Find the first voltage drop below 10.5 V. How long did the display and alarm take to respond? Show the packet numbers and timestamps, check recovery and tell me what the recording leaves uncertain.
+Physical output requires local approval. Keep the bench isolated from operational equipment. Check [transmission support](docs/ACTIVE_OUTPUT.md#compatibility) for your protocol, adapter and firmware.
 
-Camera and microphone access are separate choices. An agent needs a [locally approved output session](docs/MCP_OUTPUT.md) to transmit, inspect replies and adjust the next test.
+## AI integration with MCP
 
-## Guides and source
+The built-in [Model Context Protocol server](docs/MCP.md) lets an agent analyze saved recordings or follow a shared desktop session. It can trace a finding to individual packets, compare runs, inspect authorized live or recorded media, run virtual tests and [resume a saved investigation](docs/development/investigation72.md).
 
-Preview 72 is a prerelease. The examples use synthetic data. [Verification results and pending hardware checks](docs/development/previews67-72.md) describe what has been tested.
+Sharing starts with read access. Camera and microphone permissions are separate. For a bench test, [one local approval](docs/MCP_OUTPUT.md) can let an agent transmit, read replies and adjust the next message within the message, rate and time limits you set.
+
+## Commissioning and service reports
+
+Save [vessel connection profiles](docs/VESSEL_WORKSPACE.md#save-a-boat-or-a-workshop-bench) for repeat visits. Keep a [commissioning checklist](docs/COMMISSIONING.md) with inspection methods, results and follow-up work. Export a [PDF or HTML service report](docs/development/report60.md) with a redacted summary or a private copy containing observations, signal charts and an optional camera still.
+
+## Supported hardware
+
+- **USB CAN** includes [FYSETC UCAN and candleLight](docs/UCAN.md), [CANable, SLCAN, PEAK PCAN, Kvaser and Seeed](docs/ADAPTERS.md), plus [Waveshare USB-CAN-A, B and FD models](docs/WAVESHARE.md).
+- **Network gateways** include [Yacht Devices over Wi-Fi or Ethernet](docs/SERIAL_WORKSHOP.md#yacht-devices-over-wi-fi-or-ethernet) and [Waveshare CAN, CAN FD and RS485 gateways](docs/WAVESHARE.md).
+- **Serial and network inputs** include COM ports, [USB-RS485](docs/USB_RS485.md), [USB-RS422, TCP and UDP](docs/SERIAL_WORKSHOP.md#choose-an-input).
+
+Preview 72 is a Windows x64 prerelease. Check your driver, board firmware and actual listen-only mode. [Verification used simulation and loopback](docs/development/previews67-72.md). Physical adapter and onboard validation remain pending.
+
+## Documentation and downloads
 
 [Desktop guide](docs/CSHARP_PREVIEW.md) · [Build and test](docs/CSHARP_PREVIEW.md#build-and-test) · [FFmpeg source and licensing](docs/FFMPEG.md) · [Preview history](docs/PREVIEW_HISTORY.md) · [Original PowerShell viewer](docs/POWERSHELL_VIEWER.md)
+
+To explore the app without hardware, [download the workshop ZIP](https://github.com/Cederb/NMEA2000-Diagnostic-App/releases/download/v2.0.0-preview.72/Marine-Diagnostics-Preview-72-win-x64.zip) and follow the [guided examples](docs/WORKSHOP_EXAMPLES.md).
