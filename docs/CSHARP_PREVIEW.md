@@ -2,7 +2,7 @@
 
 The C# preview is a portable Windows x64 application. It runs offline and opens disconnected unless the operator has explicitly enabled automatic passive monitoring. The original viewer and its launcher remain available. No installer or PowerShell session is needed to run the self-contained preview.
 
-From the inner `NMEA2000-Diagnostic-App` directory, open `dist\NMEA2000Diagnostics-2.0.0-preview.72-win-x64.exe`. A checkout includes the reviewed FFmpeg package. Build the Windows application locally. [Build instructions](#build-and-test) are below.
+Download the [standalone EXE or workshop ZIP](https://github.com/Cederb/NMEA2000-Diagnostic-App/releases/tag/v2.0.0-preview.72). The ZIP includes the same application, a [walkthrough](Preview72-Start.txt) and two simulated recordings. Extract the whole folder before opening `NMEA2000Diagnostics-2.0.0-preview.72-win-x64.exe`. To compile a local copy, follow the [build instructions](#build-and-test).
 
 To add a webcam or microphone, see [recording and replay with synchronized media](MEDIA.md). The executable includes the [FFmpeg](https://ffmpeg.org/) 9.1 command-line helper under [LGPL 2.1 or later](https://spdx.org/licenses/LGPL-2.1-or-later.html). Select **Find devices** to use it offline. [Corresponding source and notices](../third_party/ffmpeg-9.1-lgpl-win-x64.zip) · [Rebuild and replacement guide](FFMPEG.md)
 

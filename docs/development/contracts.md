@@ -69,6 +69,6 @@ Use monotonic time for rate windows, age, timeout, elapsed recording and schedul
 timestamp_utc,elapsed_seconds,adapter_port,serial_baud,mode,can_id,frame_type,remote,priority,pgn,pgn_description,source,destination,dlc,data
 ```
 
-The line above lists column order. Emit quoted CSV fields, doubled embedded quotes, CRLF, UTF-8 without BOM, invariant decimals, UTC round-trip timestamps and six fractional digits for elapsed seconds. Preserve eight-digit hexadecimal CAN IDs with `0x` and uppercase, space-separated payload bytes. Follow [the existing CSV examples](../../README.md#csv-format) and run the [legacy tests](../../build/Test-Recording.ps1).
+The line above lists column order. Emit quoted CSV fields, doubled embedded quotes, CRLF, UTF-8 without BOM, invariant decimals, UTC round-trip timestamps and six fractional digits for elapsed seconds. Preserve eight-digit hexadecimal CAN IDs with `0x` and uppercase, space-separated payload bytes. Follow [the existing CSV examples](../POWERSHELL_VIEWER.md#csv-format) and run the [legacy tests](../../build/Test-Recording.ps1).
 
 Raw IDs, flags and bytes are authoritative for replay. Warn on disagreements with derived columns. Do not rely on translated labels. Keep standard and remote frames, unknown PGNs and short claims in the raw log. Blank fields and numeric zero differ. Repeat the header for each rotated file. A later optional versioned sidecar can preserve gap or clear events. Legacy CSV alone cannot reconstruct events that were never logged.
