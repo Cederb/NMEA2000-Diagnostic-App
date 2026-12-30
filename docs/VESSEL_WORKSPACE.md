@@ -1,6 +1,6 @@
 # Vessel workspace · Preview 54
 
-Marine diagnostics starts with all inputs stopped. Use **Connect a bus** to inspect one network or record it from startup. **Connections** is for multiple inputs, saved configurations and advanced connection settings.
+Use **Connect a bus** to inspect one network or record it from startup. The [hardware guide](HARDWARE.md) matches each adapter or gateway to its driver and connection settings. **Connections** is for multiple inputs, saved configurations and advanced connection settings.
 
 For a synchronized camera or microphone, open **Tools → Camera & microphone…** before connecting. Select **Include in next bus recording** and start preview, then record as usual. **View media…** follows a single original recording during review. [Device setup, storage and media sharing](MEDIA.md)
 

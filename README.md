@@ -2,7 +2,7 @@
 
 **Monitor, record and troubleshoot marine electronics from a Windows laptop.** View NMEA 2000, J1939, battery CAN, NMEA 0183 and Modbus traffic together across **up to 16 inputs**. Compare what an engine controller sends with what reaches the helm, capture an intermittent fault or test a gauge without running the engine.
 
-**[Download the Windows x64 app](https://github.com/Cederb/NMEA2000-Diagnostic-App/releases/download/v2.0.0-preview.72/NMEA2000Diagnostics-2.0.0-preview.72-win-x64.exe)** · [Preview 72 release notes and checksums](https://github.com/Cederb/NMEA2000-Diagnostic-App/releases/tag/v2.0.0-preview.72) · [Supported hardware](#supported-hardware)
+**[Download the Windows x64 app](https://github.com/Cederb/NMEA2000-Diagnostic-App/releases/download/v2.0.0-preview.72/NMEA2000Diagnostics-2.0.0-preview.72-win-x64.exe)** · [Supported hardware](docs/HARDWARE.md) · [Preview 72 release notes and checksums](https://github.com/Cederb/NMEA2000-Diagnostic-App/releases/tag/v2.0.0-preview.72)
 
 The portable EXE runs offline without an installer or a separate .NET runtime. To [inspect one bus](docs/VESSEL_WORKSPACE.md#inspect-or-record-one-bus), select the interface, channel and protocol, then choose **Connect & monitor** or **Connect & record…**.
 
@@ -82,9 +82,11 @@ Save [vessel connection profiles](docs/VESSEL_WORKSPACE.md#save-a-boat-or-a-work
 
 ## Supported hardware
 
-- **USB CAN** includes [FYSETC UCAN and candleLight](docs/UCAN.md), [CANable, SLCAN, PEAK PCAN, Kvaser and Seeed](docs/ADAPTERS.md), plus [Waveshare USB-CAN-A, B and FD models](docs/WAVESHARE.md).
-- **Network gateways** include [Yacht Devices over Wi-Fi or Ethernet](docs/SERIAL_WORKSHOP.md#yacht-devices-over-wi-fi-or-ethernet) and [Waveshare CAN, CAN FD and RS485 gateways](docs/WAVESHARE.md).
-- **Serial and network inputs** include COM ports, [USB-RS485](docs/USB_RS485.md), [USB-RS422, TCP and UDP](docs/SERIAL_WORKSHOP.md#choose-an-input).
+**[Find your adapter in the hardware guide](docs/HARDWARE.md)** to check the model, Windows driver, firmware, CAN FD support and available output modes.
+
+- [USB CAN adapters](docs/HARDWARE.md#usb-can-adapters) include FYSETC UCAN, CANable, SLCAN, PEAK PCAN, Kvaser, Seeed and Waveshare.
+- [Yacht Devices](docs/HARDWARE.md#yacht-devices-gateways) and [Waveshare gateways](docs/HARDWARE.md#waveshare-can-gateways) carry traffic over Wi-Fi or Ethernet.
+- [Serial and network instruments](docs/HARDWARE.md#serial-and-network-instruments) connect through COM ports, USB-RS485, USB-RS422, TCP or UDP.
 
 Preview 72 is a Windows x64 prerelease. Check your driver, board firmware and actual listen-only mode. [Verification used simulation and loopback](docs/development/previews67-72.md). Physical adapter and onboard validation remain pending.
 

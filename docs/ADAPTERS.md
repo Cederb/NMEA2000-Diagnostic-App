@@ -1,6 +1,6 @@
 # CAN adapters
 
-[Desktop guide](CSHARP_PREVIEW.md) · [UCAN setup](UCAN.md) · [Raw CAN and batteries](BATTERY_CAN.md) · [J1939](J1939.md) · [Multiple inputs](MARINE_DIAGNOSTICS.md) · [Waveshare USB and Ethernet](WAVESHARE.md) · [Verification](development/preview22-results.md)
+[Supported hardware](HARDWARE.md) · [Desktop guide](CSHARP_PREVIEW.md) · [UCAN setup](UCAN.md) · [Raw CAN and batteries](BATTERY_CAN.md) · [J1939](J1939.md) · [Multiple inputs](MARINE_DIAGNOSTICS.md) · [Waveshare USB and Ethernet](WAVESHARE.md) · [Verification](development/preview22-results.md)
 
 For a [USB-RS485 adapter](USB_RS485.md) choose **Connections → USB-RS485**. The adapter manager below covers CAN devices.
 

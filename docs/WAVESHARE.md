@@ -1,10 +1,10 @@
 # Waveshare USB, CAN Ethernet and RS485 gateways
 
-[Desktop guide](CSHARP_PREVIEW.md) · [Other CAN adapters](ADAPTERS.md) · [Marine inputs](MARINE_DIAGNOSTICS.md) · [Test record](development/preview22-results.md)
+[Supported hardware](HARDWARE.md) · [Desktop guide](CSHARP_PREVIEW.md) · [Other CAN adapters](ADAPTERS.md) · [Marine inputs](MARINE_DIAGNOSTICS.md) · [Test record](development/preview22-results.md)
 
 For a direct serial connection, choose [USB-RS485](USB_RS485.md) in the vessel workspace. This uses a local COM port and supports Modbus RTU.
 
-Preview 22 for Windows x64 has three connection paths. Pick the actual protocol on the device. **Hardware validation is pending.** All checks so far used simulated USB devices or local network sockets.
+Choose the connection path and protocol configured on your device. **Physical validation is pending.** The Windows x64 tests used simulated USB devices and local network sockets.
 
 | Device | Where to select it | What the app receives |
 | --- | --- | --- |

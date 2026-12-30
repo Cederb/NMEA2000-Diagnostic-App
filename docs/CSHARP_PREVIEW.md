@@ -44,7 +44,7 @@ Use **Tools → AI sharing…** to set up an offline or operator-shared [MCP ses
 
 Use **Tools → Examples → Serial workshop** for 16 simulated inputs. [Serial workshop and gateway setup](SERIAL_WORKSHOP.md) · [Previews 31–39 and test record](development/previews-31-39.md)
 
-[Adapter manager and supported firmware](ADAPTERS.md) · [FYSETC UCAN setup](UCAN.md) · [Direct USB-RS485](USB_RS485.md) · [Waveshare and Ethernet setup](WAVESHARE.md) · [Preview 22 verification](development/preview22-results.md)
+[Supported hardware](HARDWARE.md) · [CAN adapter setup](ADAPTERS.md) · [FYSETC UCAN setup](UCAN.md) · [Direct USB-RS485](USB_RS485.md) · [Waveshare and Ethernet setup](WAVESHARE.md) · [Preview 22 verification](development/preview22-results.md)
 
 ## Find a task
 

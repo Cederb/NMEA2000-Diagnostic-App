@@ -1,6 +1,6 @@
 # Serial workshop and marine gateways
 
-[Start the app](CSHARP_PREVIEW.md) · [Vessel workspace](VESSEL_WORKSPACE.md) · [Active output on an isolated bench](development/stream-output.md) · [Delivery and test record](development/previews-31-39.md)
+[Supported hardware](HARDWARE.md) · [Start the app](CSHARP_PREVIEW.md) · [Vessel workspace](VESSEL_WORKSPACE.md) · [Active output on an isolated bench](development/stream-output.md) · [Delivery and test record](development/previews-31-39.md)
 
 ## Try a fault in two minutes
 

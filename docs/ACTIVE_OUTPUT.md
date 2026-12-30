@@ -1,6 +1,6 @@
 # Active output · Preview 52
 
-[Windows build](CSHARP_PREVIEW.md) · [Monitor and record](VESSEL_WORKSPACE.md) · [Design a simulation](TEST_BENCH.md) · [AI permissions](MCP.md#test-bench-tools)
+[Supported hardware](HARDWARE.md#can-modes-and-transmission) · [Windows build](CSHARP_PREVIEW.md) · [Monitor and record](VESSEL_WORKSPACE.md) · [Design a simulation](TEST_BENCH.md) · [AI permissions](MCP.md#test-bench-tools)
 
 Use **Tools → Active output…** or search for **Active output** with **Ctrl+K**. The app can submit manual messages, a selected recording or a virtual CAN trace to one free output channel. Connecting a monitor, opening a recording, preparing a simulation or reviewing a plan never starts this transmitter.
 

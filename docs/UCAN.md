@@ -1,6 +1,6 @@
 # FYSETC UCAN and candleLight on Windows
 
-[Desktop guide](CSHARP_PREVIEW.md) · [Test record](development/preview20-results.md) · [Battery and raw CAN](BATTERY_CAN.md) · [Engines](J1939.md) · [Marine inputs](MARINE_DIAGNOSTICS.md)
+[Supported hardware](HARDWARE.md#usb-can-adapters) · [Desktop guide](CSHARP_PREVIEW.md) · [Test record](development/preview20-results.md) · [Battery and raw CAN](BATTERY_CAN.md) · [Engines](J1939.md) · [Marine inputs](MARINE_DIAGNOSTICS.md)
 
 The C# desktop app can capture **classic CAN** from a single-channel [FYSETC UCAN](https://github.com/FYSETC/UCAN) or compatible board running [candleLight](https://github.com/candle-usb/candleLight_fw). The driver uses the gs_usb protocol directly through Windows WinUSB. Hardware checks are pending. The PowerShell viewer still uses Waveshare only.
 

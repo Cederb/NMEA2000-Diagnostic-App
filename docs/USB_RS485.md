@@ -1,5 +1,7 @@
 # USB-RS485
 
+[Supported hardware](HARDWARE.md#serial-and-network-instruments) · [Instrument profiles](SERIAL_INSTRUMENTS.md) · [Modbus setup](MODBUS.md)
+
 A local USB-RS485 adapter can feed the [vessel workspace](VESSEL_WORKSPACE.md) directly. Choose a device that exposes a Windows COM port. For active reads it must handle transmit and receive direction automatically. The app does not switch RTS for each message. Hardware that requires a vendor-specific USB API is outside this mode. For an IP-based serial server use [RS485 over Ethernet](WAVESHARE.md#rs485-over-ethernet).
 
 ## Try the decoder offline
